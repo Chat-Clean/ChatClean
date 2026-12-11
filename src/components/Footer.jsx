@@ -162,8 +162,10 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-zinc-900 text-center text-xs text-zinc-600">
-        &copy; {new Date().getFullYear()} ChatClean. Todos os direitos reservados.
-        CNPJ: 57.487.327/0001-57
+        <p>&copy; {new Date().getFullYear()} ChatClean. Todos os direitos reservados.</p>
+        <p className="mt-1">
+          VALE NEGOCIOS LTDA · CNPJ 57.487.327/0001-57 · Av. Prudente de Morais, 5121, Lagoa Nova, Natal-RN, CEP 59064-625
+        </p>
       </div>
     </footer>
   );
