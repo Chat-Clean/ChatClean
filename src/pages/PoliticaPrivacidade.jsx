@@ -31,7 +31,7 @@ Também coletamos automaticamente dados de uso da plataforma, como endereço IP,
 
 Podemos compartilhar suas informações nas seguintes situações:
 
-• Com prestadores de serviços que nos auxiliam na operação da plataforma, sempre sob acordos de confidencialidade. Hoje são a Asaas, que processa as cobranças e recebe nome, e-mail, telefone, CNPJ e razão social de quem contrata, a Amazon Web Services (AWS), que hospeda a plataforma, guarda os anexos e os backups e envia os e-mails transacionais, e a Meta Platforms, que entrega as mensagens de WhatsApp, Instagram e Facebook dos canais que você conecta;
+• Com prestadores de serviços que nos auxiliam na operação da plataforma, sempre sob acordos de confidencialidade. Hoje são a Asaas, que processa as cobranças e recebe nome, e-mail, telefone, CNPJ e razão social de quem contrata, a Amazon Web Services (AWS), que hospeda a plataforma, guarda os anexos e os backups e envia os e-mails transacionais, a Meta Platforms, que entrega as mensagens de WhatsApp, Instagram e Facebook dos canais que você conecta, e o Google, que entrega as notificações do app ChatClean no celular pelo Firebase Cloud Messaging;
 • Quando exigido por lei, ordem judicial ou autoridade competente;
 • Para proteger os direitos, propriedade ou segurança da ChatClean, nossos clientes ou terceiros;
 • Em caso de fusão, aquisição ou venda de ativos, mediante aviso prévio.`,
@@ -88,26 +88,44 @@ São eles: mensagens, áudios, imagens e arquivos trocados nos canais conectados
 No WhatsApp, a empresa autoriza a ChatClean a acessar a conta dela pelo cadastro integrado da Meta. Usamos as permissões whatsapp_business_messaging e whatsapp_business_management só para receber e enviar as mensagens dessa conta, registrar o número e gerenciar os modelos de mensagem. Não usamos esses dados para publicidade, não os vendemos e não os compartilhamos com outras empresas.`,
   },
   {
-    titulo: "9. Onde os Dados Ficam",
+    id: "app",
+    titulo: "9. App ChatClean para Celular",
+    texto: `O app ChatClean para Android e iOS serve para a equipe de uma empresa cliente atender as conversas pelo celular. Ele só funciona com uma conta já criada na plataforma; não é possível criar conta pelo app.
+
+O app pede estas permissões, sempre na hora em que você usa o recurso, e funciona sem elas, só sem aquele recurso:
+
+• Câmera: para tirar fotos e gravar vídeos e enviá-los numa conversa;
+• Fotos e arquivos: para escolher imagens e documentos e enviá-los numa conversa;
+• Microfone: para gravar mensagens de voz;
+• Notificações: para avisar quando chega uma mensagem nova.
+
+O que você fotografa, grava ou escolhe só sai do celular quando você envia numa conversa, e daí em diante é tratado como as demais mensagens da seção 8. O app não acessa sua localização nem seus contatos do celular.
+
+Para entregar as notificações, o app gera um identificador de notificação do Firebase Cloud Messaging, do Google, e o envia à plataforma junto com o modelo, a marca, a versão do sistema e um identificador do aparelho. Esses dados servem só para mandar as notificações ao aparelho certo e são apagados quando você sai da conta no app. O texto da notificação passa pelo Google para chegar ao celular.
+
+O app não tem anúncios e não usa ferramentas de análise ou rastreamento. Para apagar os dados do app, saia da conta e desinstale o app; para apagar a conta e os dados da plataforma, siga a seção 11.`,
+  },
+  {
+    titulo: "10. Onde os Dados Ficam",
     texto: `A plataforma roda na Amazon Web Services, na região do Norte da Virgínia, nos Estados Unidos. Por isso há transferência internacional de dados, feita com as garantias contratuais do provedor e com as medidas de segurança da seção 4, conforme o artigo 33 da LGPD.`,
   },
   {
     id: "exclusao-de-dados",
-    titulo: "10. Exclusão de Dados",
+    titulo: "11. Exclusão de Dados",
     texto: `Para pedir a exclusão dos seus dados, ou dos dados de uma conta conectada, escreva para contato@chatclean.com.br com o assunto "Exclusão de dados", informando o nome da empresa e o número ou a conta em questão. Respondemos em até 15 dias.
 
 Desconectar o WhatsApp na plataforma interrompe na hora o nosso acesso à conta. Quando a assinatura é encerrada, apagamos as conversas, os contatos e os anexos da empresa em até 30 dias, e as cópias de segurança expiram no mesmo prazo, salvo o que a lei obrigar a guardar.`,
   },
   {
-    titulo: "11. Alterações nesta Política",
+    titulo: "12. Alterações nesta Política",
     texto: `Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos você sobre alterações significativas publicando a nova política nesta página e, quando apropriado, enviando uma notificação por e-mail. Recomendamos que você revise esta política regularmente.`,
   },
   {
-    titulo: "12. Contato",
+    titulo: "13. Contato",
     texto: `Se tiver dúvidas sobre esta Política de Privacidade ou sobre o tratamento dos seus dados, entre em contato conosco:
 
-ChatClean, CNPJ: 57.487.327/0001-57
-Av. Prudente de Morais, 5121, Natal-RN, CEP 59020-400
+VALE NEGOCIOS LTDA (ChatClean), CNPJ: 57.487.327/0001-57
+Av. Prudente de Morais, 5121, Lagoa Nova, Natal-RN, CEP 59064-625
 E-mail: contato@chatclean.com.br
 Telefone: +55 84 99890-0718`,
   },
@@ -148,7 +166,7 @@ export default function PoliticaPrivacidade() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-white/70 text-sm"
           >
-            Última atualização: 29/10/2026
+            Última atualização: 12/12/2026
           </motion.p>
         </div>
       </section>
