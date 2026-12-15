@@ -47,6 +47,13 @@ export const PAGINAS_DO_SITE = Object.freeze([
       "O que e a API Oficial do WhatsApp Business, como contratar e quanto custa.",
   }),
   Object.freeze({
+    caminho: "/disparo-em-massa-whatsapp",
+    prioridade: "0.9",
+    frequencia: "monthly",
+    descricao:
+      "Disparo em massa no WhatsApp pela API Oficial: o que e, vantagens, como funciona, quanto custa e boas praticas.",
+  }),
+  Object.freeze({
     caminho: "/integracoes",
     prioridade: "0.8",
     frequencia: "monthly",

@@ -19,6 +19,7 @@ const Carreiras = lazy(() => import("./pages/Carreiras.jsx"));
 const VagaPublica = lazy(() => import("./pages/VagaPublica.jsx"));
 const Sobre = lazy(() => import("./pages/Sobre.jsx"));
 const ApiOficialWhatsApp = lazy(() => import("./pages/ApiOficialWhatsApp.jsx"));
+const DisparoEmMassa = lazy(() => import("./pages/DisparoEmMassa.jsx"));
 import AnimatedRoutes from "@/components/animated/AnimatedRoutes";
 const AdminBlog = lazy(() => import("./pages/AdminBlog.jsx"));
 const PreVisualizacaoDePost = lazy(() => import("@/admin/blog/PreVisualizacaoDePost"));
@@ -91,6 +92,16 @@ createRoot(document.getElementById("root")).render(
         />
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/api-oficial-whatsapp" element={<ApiOficialWhatsApp />} />
+        {/* A página pilar de disparo em massa. Com fundo escuro enquanto
+            carrega, como /integracoes: a hero dela também é escura. */}
+        <Route
+          path="/disparo-em-massa-whatsapp"
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-[rgb(8_16_12)]" />}>
+              <DisparoEmMassa />
+            </Suspense>
+          }
+        />
         {/* A landing de captação. Endereço curto porque é ele que vai em
             anúncio; a página institucional continua na rota longa. */}
         <Route path="/api-oficial" element={<GarantirApiOficial />} />

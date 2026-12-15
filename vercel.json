@@ -34,6 +34,7 @@
     { "source": "/carreiras", "destination": "/api/carreiras" },
     { "source": "/carreiras/:slug", "destination": "/api/carreiras?slug=:slug" },
     { "source": "/api-oficial-whatsapp", "destination": "/paginas/api-oficial-whatsapp.html" },
+    { "source": "/disparo-em-massa-whatsapp", "destination": "/paginas/disparo-em-massa-whatsapp.html" },
     { "source": "/integracoes", "destination": "/paginas/integracoes.html" },
     { "source": "/sobre", "destination": "/paginas/sobre.html" },
     { "source": "/noticias", "destination": "/paginas/noticias.html" },

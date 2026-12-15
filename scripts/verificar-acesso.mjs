@@ -2422,6 +2422,9 @@ if (configuracaoDaEntrega !== null) {
        (`scripts/gerar-paginas-fixas.mjs`). Sem isto elas se declaravam
        cópias da home. */
     { source: "/api-oficial-whatsapp", destination: "/paginas/api-oficial-whatsapp.html" },
+    /* TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp
+       entrou nas fixas, com a cópia do shell dela. */
+    { source: "/disparo-em-massa-whatsapp", destination: "/paginas/disparo-em-massa-whatsapp.html" },
     { source: "/integracoes", destination: "/paginas/integracoes.html" },
     { source: "/sobre", destination: "/paginas/sobre.html" },
     { source: "/noticias", destination: "/paginas/noticias.html" },

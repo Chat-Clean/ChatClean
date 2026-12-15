@@ -28,6 +28,13 @@ export const PAGINAS_FIXAS = Object.freeze([
       "API Oficial do WhatsApp Business com a ChatClean: ative em poucos dias, multiatendimento com varios atendentes, integracao com CRM e ChatBot com IA. Saiba como funciona, quanto custa e como migrar.",
   }),
   Object.freeze({
+    caminho: "/disparo-em-massa-whatsapp",
+    arquivo: "disparo-em-massa-whatsapp",
+    titulo: "Disparo em Massa no WhatsApp pela API Oficial | ChatClean",
+    descricao:
+      "Disparo em massa no WhatsApp pela API Oficial, sem risco de banimento: campanhas com templates aprovados, agendamento, métricas e respostas no CRM. Veja quanto custa.",
+  }),
+  Object.freeze({
     caminho: "/integracoes",
     arquivo: "integracoes",
     titulo: "Integrações da ChatClean | CRM e WhatsApp conectados às suas ferramentas",

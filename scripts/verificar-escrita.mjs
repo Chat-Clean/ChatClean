@@ -11179,9 +11179,12 @@ secao("(f) as rotas servidas: o shell do build, e a falha que não se disfarça"
        HOJE, na ordem de PAGINAS_DO_SITE. `ANTES` continua sendo a história
        (as cinco do mapa estático, que nenhuma mudança pode perder); a
        contagem e a ordem do mapa passam a ser conferidas contra `FIXAS`. */
+    /* TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp
+       entrou nas fixas, logo depois da API Oficial. */
     const FIXAS = Object.freeze([
       "/",
       "/api-oficial-whatsapp",
+      "/disparo-em-massa-whatsapp",
       "/integracoes",
       "/sobre",
       "/blog",

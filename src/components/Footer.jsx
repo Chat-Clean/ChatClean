@@ -41,6 +41,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/disparo-em-massa-whatsapp" className="hover:text-emerald-400 transition-colors">
+                Disparo em massa
+              </Link>
+            </li>
+            <li>
               <Link to="/integracoes" className="hover:text-emerald-400 transition-colors">
                 Integrações
               </Link>

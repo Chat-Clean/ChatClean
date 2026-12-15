@@ -274,6 +274,16 @@ export default function ApiOficialWhatsApp() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-sm text-gray-600">
+              Vai fazer campanhas?{" "}
+              <Link
+                to="/disparo-em-massa-whatsapp"
+                className="font-semibold text-green-700 underline underline-offset-4"
+              >
+                Veja como funciona o disparo em massa pela API Oficial
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

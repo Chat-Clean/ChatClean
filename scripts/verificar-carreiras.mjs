@@ -15217,6 +15217,12 @@ const FIXAS_DO_MAPA_T = [
   "    <changefreq>monthly</changefreq>",
   "    <priority>0.9</priority>",
   "  </url>",
+  // TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp entrou nas fixas.
+  "  <url>",
+  `    <loc>${DOMINIO_T}/disparo-em-massa-whatsapp</loc>`,
+  "    <changefreq>monthly</changefreq>",
+  "    <priority>0.9</priority>",
+  "  </url>",
   // TROCA REGISTRADA (2026-09-30): a página /integracoes entrou nas fixas.
   "  <url>",
   `    <loc>${DOMINIO_T}/integracoes</loc>`,
@@ -15284,6 +15290,8 @@ const INDICE_DE_HOJE_LINHAS_T = [
   "",
   `- ${DOMINIO_T}/: A plataforma: CRM e chatbot para WhatsApp com API Oficial.`,
   `- ${DOMINIO_T}/api-oficial-whatsapp: O que e a API Oficial do WhatsApp Business, como contratar e quanto custa.`,
+  // TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp entrou nas fixas.
+  `- ${DOMINIO_T}/disparo-em-massa-whatsapp: Disparo em massa no WhatsApp pela API Oficial: o que e, vantagens, como funciona, quanto custa e boas praticas.`,
   // TROCA REGISTRADA (2026-09-30): a página /integracoes entrou nas fixas.
   `- ${DOMINIO_T}/integracoes: Como a ChatClean se conecta a CRM, e-commerce, pagamentos e IA: webhook, API e integradores como n8n, Make e Zapier.`,
   `- ${DOMINIO_T}/sobre: Quem faz a ChatClean, e de onde.`,
