@@ -15220,6 +15220,7 @@ const FIXAS_DO_MAPA_T = [
   // TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp entrou nas fixas.
   "  <url>",
   `    <loc>${DOMINIO_T}/disparo-em-massa-whatsapp</loc>`,
+  "    <lastmod>2026-12-17</lastmod>",
   "    <changefreq>monthly</changefreq>",
   "    <priority>0.9</priority>",
   "  </url>",
@@ -15243,6 +15244,21 @@ const FIXAS_DO_MAPA_T = [
   `    <loc>${DOMINIO_T}/carreiras</loc>`,
   "    <changefreq>monthly</changefreq>",
   "    <priority>0.5</priority>",
+  "  </url>",
+  "  <url>",
+  `    <loc>${DOMINIO_T}/noticias</loc>`,
+  "    <changefreq>weekly</changefreq>",
+  "    <priority>0.7</priority>",
+  "  </url>",
+  "  <url>",
+  `    <loc>${DOMINIO_T}/politica-de-privacidade</loc>`,
+  "    <changefreq>yearly</changefreq>",
+  "    <priority>0.3</priority>",
+  "  </url>",
+  "  <url>",
+  `    <loc>${DOMINIO_T}/termos-de-servico</loc>`,
+  "    <changefreq>yearly</changefreq>",
+  "    <priority>0.3</priority>",
   "  </url>",
   "  <url>",
   `    <loc>${DOMINIO_T}/blog/como-automatizar</loc>`,
@@ -15291,12 +15307,15 @@ const INDICE_DE_HOJE_LINHAS_T = [
   `- ${DOMINIO_T}/: A plataforma: CRM e chatbot para WhatsApp com API Oficial.`,
   `- ${DOMINIO_T}/api-oficial-whatsapp: O que e a API Oficial do WhatsApp Business, como contratar e quanto custa.`,
   // TROCA REGISTRADA (2026-12-15): a página /disparo-em-massa-whatsapp entrou nas fixas.
-  `- ${DOMINIO_T}/disparo-em-massa-whatsapp: Disparo em massa no WhatsApp pela API Oficial: o que e, vantagens, como funciona, quanto custa e boas praticas.`,
+  `- ${DOMINIO_T}/disparo-em-massa-whatsapp: Disparo em massa no WhatsApp pela API Oficial no Brasil. Para 1.000 mensagens entregues e cobradas, estime R$ 330 em templates de marketing ou R$ 40 em templates de utilidade. Simulador, formatos e exemplos de vendas. Plano e cobranças adicionais à parte.`,
   // TROCA REGISTRADA (2026-09-30): a página /integracoes entrou nas fixas.
   `- ${DOMINIO_T}/integracoes: Como a ChatClean se conecta a CRM, e-commerce, pagamentos e IA: webhook, API e integradores como n8n, Make e Zapier.`,
   `- ${DOMINIO_T}/sobre: Quem faz a ChatClean, e de onde.`,
   `- ${DOMINIO_T}/blog: Artigos sobre atendimento no WhatsApp, automacao e gestao de clientes.`,
   `- ${DOMINIO_T}/carreiras: Vagas abertas e como e trabalhar aqui.`,
+  `- ${DOMINIO_T}/noticias: Notícias em vídeo sobre atendimento, integrações e novidades da ChatClean.`,
+  `- ${DOMINIO_T}/politica-de-privacidade: Política de privacidade e tratamento de dados pessoais da ChatClean.`,
+  `- ${DOMINIO_T}/termos-de-servico: Termos de serviço e condições de uso da plataforma ChatClean.`,
   "",
   "## Artigos",
   "",
@@ -15479,7 +15498,7 @@ if (mapaModT !== null && indiceModT !== null) {
   afirmar(
     "sem Post e com Vaga: `## Vagas` vem logo depois das Páginas, e `## Artigos` continua omitida",
     !semArtigos.includes("## Artigos") &&
-      semArtigos.endsWith(`- ${DOMINIO_T}/carreiras: Vagas abertas e como e trabalhar aqui.\n\n## Vagas\n\n- [Desenvolvedor](${DOMINIO_T}/carreiras/dev-remoto)\n`),
+      semArtigos.endsWith(`- ${DOMINIO_T}/termos-de-servico: Termos de serviço e condições de uso da plataforma ChatClean.\n\n## Vagas\n\n- [Desenvolvedor](${DOMINIO_T}/carreiras/dev-remoto)\n`),
     JSON.stringify(semArtigos.slice(-160)),
   );
   const multilinha = indiceParaLlms(DOMINIO_T, [], [{ slug: "a", titulo: "Título\ncom quebra", resumo: "\n linha 1\r\n\tlinha 2 \n" }, { slug: "b", titulo: "B", resumo: "  \n\t " }]);

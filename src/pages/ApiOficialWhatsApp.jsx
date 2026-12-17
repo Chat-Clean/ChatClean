@@ -14,6 +14,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LINK_DO_WHATSAPP } from "@/domain/whatsapp";
+import { custoTemplate } from "@/domain/disparos";
 import { paginaFixa } from "@/domain/paginasFixas";
 
 /* Título e descrição vêm da mesma lista que o build usa no HTML servido. */
@@ -280,7 +281,7 @@ export default function ApiOficialWhatsApp() {
                 to="/disparo-em-massa-whatsapp"
                 className="font-semibold text-green-700 underline underline-offset-4"
               >
-                Veja como funciona o disparo em massa pela API Oficial
+                Veja quanto custa o disparo em massa no WhatsApp e simule sua campanha
               </Link>
               .
             </p>
@@ -351,17 +352,16 @@ export default function ApiOficialWhatsApp() {
             Quanto custa a API Oficial do WhatsApp?
           </h2>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            A Meta cobra por <strong>conversa iniciada</strong>, com valores
-            que variam por categoria e país. Para o Brasil, em 2026, os
-            valores médios praticados são:
+            Nos disparos, a Meta cobra por <strong>mensagem de template entregue</strong>. O valor depende da categoria
+            e do país do destinatário. Veja as referências da ChatClean para o Brasil.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-gray-100">
             <table className="w-full text-left">
               <thead className="bg-gray-50 text-gray-700 text-sm">
                 <tr>
                   <th className="px-6 py-4 font-semibold">Categoria</th>
-                  <th className="px-6 py-4 font-semibold">Quando é cobrada</th>
-                  <th className="px-6 py-4 font-semibold">Custo médio (BR)</th>
+                  <th className="px-6 py-4 font-semibold">Exemplos de uso</th>
+                  <th className="px-6 py-4 font-semibold">Por entrega cobrada</th>
                 </tr>
               </thead>
               <tbody className="text-gray-700">
@@ -370,19 +370,19 @@ export default function ApiOficialWhatsApp() {
                   <td className="px-6 py-4">
                     Lembretes, confirmações, atualizações de pedido
                   </td>
-                  <td className="px-6 py-4">R$ 0,045 / conversa</td>
+                  <td className="px-6 py-4">{custoTemplate("utilidade")}</td>
                 </tr>
                 <tr className="border-t border-gray-100 bg-gray-50/50">
                   <td className="px-6 py-4">Marketing</td>
                   <td className="px-6 py-4">
                     Campanhas, ofertas, novidades
                   </td>
-                  <td className="px-6 py-4">R$ 0,35 / conversa</td>
+                  <td className="px-6 py-4">{custoTemplate("marketing")}</td>
                 </tr>
                 <tr className="border-t border-gray-100">
                   <td className="px-6 py-4">Autenticação</td>
                   <td className="px-6 py-4">Códigos OTP, login</td>
-                  <td className="px-6 py-4">R$ 0,03 / conversa</td>
+                  <td className="px-6 py-4">Consulte a tabela da Meta</td>
                 </tr>
                 <tr className="border-t border-gray-100 bg-gray-50/50">
                   <td className="px-6 py-4">Serviço</td>
@@ -395,8 +395,10 @@ export default function ApiOficialWhatsApp() {
             </table>
           </div>
           <p className="text-sm text-gray-500 mt-4">
-            * Valores aproximados, sujeitos a alteração pela Meta. A ChatClean
-            inclui o detalhamento exato na proposta personalizada.
+            A Meta não cobra pelas mensagens de serviço nem por avisos de utilidade em resposta ao cliente
+            na janela de atendimento de 24 horas. Os preços são estimativas. Confira o plano e as tarifas
+            de envio na proposta da ChatClean e veja a{" "}
+            <a href="https://business.whatsapp.com/products/platform-pricing?lang=pt_BR" className="underline">tabela da Meta</a>.
           </p>
         </div>
       </section>

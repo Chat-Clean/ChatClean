@@ -1,4 +1,7 @@
-import { paginaFixa } from "@/domain/paginasFixas";
+import { paginaFixa } from "../domain/paginasFixas.js";
+import {
+  CUSTO_MIL, CUSTO_UNITARIO, custoTemplate, PRECO_POR_MENSAGEM, PUBLICADO_EM, REVISADO_EM,
+} from "../domain/disparos.js";
 
 /**
  * O conteúdo da página `/disparo-em-massa-whatsapp`.
@@ -27,8 +30,7 @@ import { paginaFixa } from "@/domain/paginasFixas";
  * Formatos e custos (revisão de 17/12/2026):
  * - os preços por mensagem entregue são os que a ChatClean usa com os
  *   clientes (vault, `Documentacao/canais/cloud-api-templates-valores.md`):
- *   marketing R$ 0,33 e utilidade R$ 0,04; as mensagens de atendimento têm
- *   1.000 gratuitas por mês por número e, depois, cerca de R$ 0,035 cada;
+ *   a franquia mensal por empresa é separada do preço do template;
  * - os formatos são os que a ChatClean cria (vault,
  *   `Documentacao/canais/cloud-api-templates.md`: mídia, variável, botões de
  *   link, telefone e resposta rápida, carrossel e localização), com os
@@ -40,7 +42,7 @@ import { paginaFixa } from "@/domain/paginasFixas";
  */
 
 /** Os preços por mensagem entregue, em reais, usados nos textos e no simulador. */
-export const PRECO_POR_MENSAGEM = Object.freeze({ marketing: 0.33, utilidade: 0.04 });
+export { PRECO_POR_MENSAGEM };
 
 /** As duas categorias que uma campanha usa, com o custo e o que cabe em cada uma. */
 export const CATEGORIAS_DE_TEMPLATE = Object.freeze([
@@ -135,11 +137,11 @@ export const FORMATOS = Object.freeze([
 /** O que a ChatClean faz por quem dispara. `icone` é o nome no lucide-react. */
 export const COMO_A_CHATCLEAN_AJUDA = Object.freeze([
   Object.freeze({ icone: "LayoutTemplate", titulo: "Todos os formatos, sem programar", texto: "Monte o template com imagem, vídeo, documento, botões, carrossel ou localização dentro da ChatClean e acompanhe a aprovação da Meta ali mesmo." }),
-  Object.freeze({ icone: "BadgePercent", titulo: "Categoria certa, custo certo", texto: "A nossa equipe ajuda a escrever cada template para ele ser aprovado na categoria que ele é. Um aviso aprovado como utilidade custa R$ 0,04, e não R$ 0,33." }),
+  Object.freeze({ icone: "BadgePercent", titulo: "Categoria certa, custo certo", texto: "A equipe ajuda a distinguir ofertas de avisos sobre pedidos e a enviar cada modelo à Meta na categoria adequada." }),
   Object.freeze({ icone: "CalendarClock", titulo: "Campanha no público certo", texto: "Escolha a lista e as etiquetas, a data, a hora e o intervalo entre os envios. Pause, duplique e repita a campanha que deu certo." }),
   Object.freeze({ icone: "MessagesSquare", titulo: "Resposta vira venda", texto: "Quem responde cai no CRM como atendimento, com a sua equipe ou com o agente de IA, o histórico do cliente e o lugar no funil." }),
   Object.freeze({ icone: "BarChart3", titulo: "Retorno medido", texto: "Enviadas, entregues, lidas e respostas de cada campanha, com a lista por contato e o relatório para baixar." }),
-  Object.freeze({ icone: "ShieldCheck", titulo: "Número protegido", texto: "API Oficial, lista de bloqueio, palavra-chave de saída e implantação acompanhada, da verificação da empresa ao primeiro disparo." }),
+  Object.freeze({ icone: "ShieldCheck", titulo: "Controle de envios", texto: "API Oficial, lista de bloqueio, palavra-chave de saída e implantação acompanhada, da verificação da empresa ao primeiro disparo." }),
 ]);
 
 /** Os valores iniciais do simulador de retorno. */
@@ -148,8 +150,8 @@ export const SIMULACAO_INICIAL = Object.freeze({ contatos: 2000, categoria: "mar
 /** O resumo que abre a página: a resposta direta para quem busca. */
 export const RESUMO = Object.freeze([
   "Envio de uma mensagem para centenas ou milhares de contatos de uma vez, com agendamento e personalização.",
-  "Pela API Oficial, cada disparo usa um template aprovado pela Meta, sem o risco de bloqueio dos métodos não oficiais.",
-  "A Meta cobra por mensagem entregue: cerca de R$ 0,04 em utilidade e R$ 0,33 em marketing.",
+  "Pela API Oficial, cada campanha usa um modelo aprovado pela Meta e exige autorização dos contatos.",
+  CUSTO_UNITARIO,
   "Dá para disparar texto personalizado, imagem, vídeo, documento, botões, carrossel e localização.",
   "As respostas caem na ChatClean como atendimento, com o histórico do cliente e o funil de vendas.",
 ]);
@@ -158,8 +160,8 @@ export const RESUMO = Object.freeze([
 export const VANTAGENS = Object.freeze([
   Object.freeze({
     icone: "ShieldCheck",
-    titulo: "Sem risco de banimento",
-    texto: "O disparo sai pela API Oficial da Meta, e não por chip ou WhatsApp Web clonado. O número da empresa fica protegido.",
+    titulo: "Envios pela API Oficial",
+    texto: "Envie templates aprovados para contatos que autorizaram as mensagens. Acompanhe as respostas e respeite os pedidos de saída.",
   }),
   Object.freeze({
     icone: "Eye",
@@ -279,7 +281,7 @@ export const COMPARATIVO = Object.freeze([
 
 /** Boas práticas: o que separa campanha que vende de campanha que gera denúncia. */
 export const BOAS_PRATICAS = Object.freeze([
-  Object.freeze({ titulo: "Dispare para quem autorizou", texto: "Clientes e leads que deram o número para a sua empresa. Lista comprada gera denúncia e derruba a qualidade do número." }),
+  Object.freeze({ titulo: "Dispare para quem autorizou", texto: "Inclua apenas quem aceitou receber mensagens da empresa. Listas compradas aumentam o risco de denúncias e bloqueios." }),
   Object.freeze({ titulo: "Segmente o público", texto: "Separe por etiqueta: quem comprou, quem só perguntou, quem sumiu. Mensagem certa para cada grupo responde mais." }),
   Object.freeze({ titulo: "Chame pelo nome", texto: "Use as variáveis do template. Mensagem com o nome da pessoa parece conversa, não panfleto." }),
   Object.freeze({ titulo: "Dê um próximo passo claro", texto: "Um botão, uma pergunta ou um link. Quem lê precisa saber o que fazer em seguida." }),
@@ -299,8 +301,20 @@ export const PERGUNTAS = Object.freeze([
     a: "A Meta define um limite diário de contatos alcançados por campanhas, compartilhado pelos números da empresa. Ele começa menor e sobe em etapas, até ilimitado, conforme a empresa é verificada, dispara com regularidade e mantém boa qualidade, isto é, poucos bloqueios e denúncias.",
   }),
   Object.freeze({
-    q: "Quanto custa um disparo em massa pelo WhatsApp?",
-    a: "A Meta cobra por mensagem de template entregue, e o valor depende da categoria. No Brasil, uma mensagem de marketing custa cerca de R$ 0,33, e uma de utilidade, cerca de R$ 0,04. Uma campanha de marketing para mil contatos sai por volta de R$ 330 em tarifas da Meta; um lembrete de utilidade para os mesmos mil, cerca de R$ 40. As mensagens do atendimento têm 1.000 gratuitas por mês por número e, depois, custam cerca de R$ 0,035 cada. Os valores são da Meta e mudam, e a proposta da ChatClean traz o detalhamento do seu caso.",
+    q: "Quanto custa um disparo em massa no WhatsApp?",
+    a: `${CUSTO_UNITARIO} Multiplique o número de entregas cobradas pelo preço da categoria. O plano da plataforma e eventuais taxas de envio entram à parte.`,
+  }),
+  Object.freeze({
+    q: "Quanto custa enviar 1.000 mensagens pelo WhatsApp?",
+    a: `${CUSTO_MIL} Uma oferta para clientes é marketing. Um lembrete de consulta já marcada, sem promoção, é utilidade.`,
+  }),
+  Object.freeze({
+    q: "Quanto custa disparar uma oferta para 10 mil clientes no WhatsApp?",
+    a: `Com 10.000 entregas cobradas a ${custoTemplate("marketing")} cada, os templates de marketing custam cerca de ${custoTemplate("marketing", 10000)}. Se houver 9.000 entregas cobradas, a estimativa cai para ${custoTemplate("marketing", 9000)}. Some os custos da plataforma para fechar o orçamento.`,
+  }),
+  Object.freeze({
+    q: "Quantas vendas preciso para cobrir o custo dos disparos?",
+    a: `Divida o custo da campanha pela margem de contribuição por venda e arredonde para cima. Se os templates custarem ${custoTemplate("marketing", 1000)} e cada venda deixar R$ 30 após os custos variáveis, 11 vendas cobrem os templates. Inclua as outras despesas para saber quando a campanha se paga.`,
   }),
   Object.freeze({
     q: "O que é um template e por que ele precisa de aprovação?",
@@ -324,7 +338,7 @@ export const PERGUNTAS = Object.freeze([
   }),
   Object.freeze({
     q: "Posso usar a minha planilha de contatos?",
-    a: "Pode. Basta copiar e colar os números na campanha, sem precisar subir arquivo, ou selecionar os contatos da ChatClean por etiqueta. A recomendação é disparar só para quem autorizou receber mensagens da sua empresa.",
+    a: "Pode. Basta copiar e colar os números na campanha, sem precisar subir arquivo, ou selecionar os contatos da ChatClean por etiqueta. Envie apenas para quem autorizou receber mensagens da sua empresa.",
   }),
   Object.freeze({
     q: "Para onde vão as respostas da campanha?",
@@ -344,6 +358,73 @@ export const PERGUNTAS = Object.freeze([
  * Vem de `PAGINAS_FIXAS`, a mesma lista que o build usa no HTML servido. */
 export const METADADOS_DA_PAGINA = paginaFixa("/disparo-em-massa-whatsapp");
 
-/** Data de publicação e da última revisão do conteúdo, para o dado estruturado. */
-export const PUBLICADO_EM = "2026-12-15";
-export const REVISADO_EM = "2026-12-17";
+export const DOMINIO = "https://chatclean.com.br";
+export const ID_DO_DADO_ESTRUTURADO = "ld-disparo-em-massa";
+
+/** O dado estruturado da página: artigo, perguntas, trilha e serviço. */
+export function dadoEstruturado(dominio = DOMINIO) {
+  const endereco = `${dominio}${METADADOS_DA_PAGINA.caminho}`;
+  const organizacao = {
+    "@type": "Organization",
+    name: "ChatClean",
+    url: dominio,
+    /* O Logotipo Rasterizado, como no artigo da API Oficial. O endereço vai
+       escrito por inteiro: a verificação de imagens lê o literal. */
+    logo: {
+      "@type": "ImageObject",
+      url: "https://chatclean.com.br/logotipo-chatclean.png",
+      width: 600,
+      height: 120,
+    },
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${endereco}#artigo`,
+        headline: "Disparo em massa no WhatsApp pela API Oficial",
+        url: endereco,
+        image: `${dominio}/imagem-padrao-do-site.png`,
+        articleSection: ["Preços de templates", "Formatos", "Simulação de vendas", "Perguntas frequentes"],
+        description: METADADOS_DA_PAGINA.descricao,
+        inLanguage: "pt-BR",
+        author: { "@type": "Organization", name: "ChatClean", url: dominio },
+        publisher: organizacao,
+        mainEntityOfPage: endereco,
+        datePublished: PUBLICADO_EM,
+        dateModified: REVISADO_EM,
+        about: { "@id": `${endereco}#servico` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${endereco}#servico`,
+        name: "Disparo em massa no WhatsApp",
+        serviceType: "Campanhas de WhatsApp pela API Oficial",
+        description:
+          "Campanhas de WhatsApp pela API Oficial da Meta, com templates aprovados, agendamento, personalização, métricas de entrega e leitura, e respostas organizadas no CRM da ChatClean.",
+        provider: organizacao,
+        areaServed: { "@type": "Country", name: "Brasil" },
+        url: endereco,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${endereco}#duvidas`,
+        inLanguage: "pt-BR",
+        mainEntity: PERGUNTAS.map((p) => ({
+          "@type": "Question",
+          name: p.q,
+          acceptedAnswer: { "@type": "Answer", text: p.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${endereco}#trilha`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${dominio}/` },
+          { "@type": "ListItem", position: 2, name: "Disparo em massa no WhatsApp", item: endereco },
+        ],
+      },
+    ],
+  };
+}

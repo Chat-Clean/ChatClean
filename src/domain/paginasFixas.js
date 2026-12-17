@@ -19,6 +19,8 @@
  * Puro: sem React, sem rede, sem `fs`.
  */
 
+import { custoTemplate } from "./disparos.js";
+
 export const PAGINAS_FIXAS = Object.freeze([
   Object.freeze({
     caminho: "/api-oficial-whatsapp",
@@ -30,9 +32,9 @@ export const PAGINAS_FIXAS = Object.freeze([
   Object.freeze({
     caminho: "/disparo-em-massa-whatsapp",
     arquivo: "disparo-em-massa-whatsapp",
-    titulo: "Disparo em Massa no WhatsApp pela API Oficial | ChatClean",
+    titulo: "Quanto custa o disparo em massa no WhatsApp? | ChatClean",
     descricao:
-      "Disparo em massa no WhatsApp pela API Oficial, sem risco de banimento: campanhas com templates aprovados, agendamento, métricas e respostas no CRM. Veja quanto custa.",
+      `Simule o custo de um disparo pela API Oficial. Para 1.000 mensagens no Brasil, estime ${custoTemplate("marketing", 1000)} em templates de marketing ou ${custoTemplate("utilidade", 1000)} de utilidade. Compare os preços.`,
   }),
   Object.freeze({
     caminho: "/integracoes",

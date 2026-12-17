@@ -11189,6 +11189,9 @@ secao("(f) as rotas servidas: o shell do build, e a falha que não se disfarça"
       "/sobre",
       "/blog",
       "/carreiras",
+      "/noticias",
+      "/politica-de-privacidade",
+      "/termos-de-servico",
     ]);
 
     const { createServer: criarServidorDoMapa } = await import("node:http");
@@ -11360,13 +11363,13 @@ secao("(f) as rotas servidas: o shell do build, e a falha que não se disfarça"
       /<lastmod>([^<]*)<\/lastmod>/.exec(noDe(`${DOMINIO}/blog/quanto-custa-a-api`))?.[1] ??
         "omitido",
     );
-    /* E AS PÁGINAS FIXAS TAMBÉM NÃO TÊM — não há registro que diga quando
-       mudaram, e inventar `now()` faria o site parecer editado a cada
-       requisição. */
+    /* TROCA REGISTRADA (2026-12-17): disparos tem revisão editorial explícita. */
     afirmar(
-      "as páginas fixas continuam sem `lastmod` — não há registro de quando mudaram, e `now()` faria o site parecer editado sempre",
-      FIXAS.every((c) => !noDe(`${DOMINIO}${c}`).includes("<lastmod>")),
-      "sem lastmod",
+      "apenas a página fixa de disparos declara a data editorial como lastmod",
+      FIXAS.every((c) => c === "/disparo-em-massa-whatsapp"
+        ? noDe(`${DOMINIO}${c}`).includes("<lastmod>2026-12-17</lastmod>")
+        : !noDe(`${DOMINIO}${c}`).includes("<lastmod>")),
+      noDe(`${DOMINIO}/disparo-em-massa-whatsapp`),
     );
 
     /* ── DATA TORTA NÃO VIRA `lastmod` ────────────────────────────────── */
@@ -11380,12 +11383,12 @@ secao("(f) as rotas servidas: o shell do build, e a falha que não se disfarça"
       },
     ];
     const comDataTorta = await dirigirMapa();
+    const noDoPostSemData = String(comDataTorta.corpo ?? "")
+      .split("</url>").find((no) => no.includes(`<loc>${DOMINIO}/blog/data-torta</loc>`));
     afirmar(
       "data que não é instante NÃO vira `lastmod` — o Post continua no mapa, sem a etiqueta",
-      String(comDataTorta.corpo ?? "").includes(`${DOMINIO}/blog/data-torta`) &&
-        !String(comDataTorta.corpo ?? "").includes("<lastmod>"),
-      /<lastmod>([^<]*)<\/lastmod>/.exec(String(comDataTorta.corpo ?? ""))?.[1] ??
-        "nenhum lastmod",
+      Boolean(noDoPostSemData) && !noDoPostSemData.includes("<lastmod>"),
+      noDoPostSemData ?? "post ausente",
     );
 
     /* ── O XML CONTINUA VÁLIDO COM OS POSTS ──────────────────────────── */

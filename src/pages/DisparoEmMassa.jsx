@@ -23,13 +23,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/animated/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/animated/StaggerGroup";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import AnimatedCounter from "@/components/animated/AnimatedCounter";
+import { ChevronDown } from "lucide-react";
+import { CUSTO_UNITARIO, custoTemplate, REVISADO_EM } from "@/domain/disparos";
 import { LINK_DO_WHATSAPP } from "@/domain/whatsapp";
 import celularDisparo from "@/assets/celular-disparo.webp";
 import celularDisparo560 from "@/assets/celular-disparo-560.webp";
@@ -44,9 +39,10 @@ import {
   PASSOS,
   PERGUNTAS,
   PRECO_POR_MENSAGEM,
-  PUBLICADO_EM,
+  DOMINIO,
+  ID_DO_DADO_ESTRUTURADO,
+  dadoEstruturado,
   RESUMO,
-  REVISADO_EM,
   SEGMENTOS,
   SIMULACAO_INICIAL,
   USOS,
@@ -54,9 +50,6 @@ import {
 } from "./disparoEmMassaPublico";
 import VitrineDeFormatos from "./VitrineDeFormatos";
 import SimuladorDeRetorno from "./SimuladorDeRetorno";
-
-const DOMINIO = "https://chatclean.com.br";
-const ID_DO_DADO_ESTRUTURADO = "ld-disparo-em-massa";
 
 /** Os ícones dos dados, pelo nome que o arquivo de conteúdo usa. */
 const ICONES = {
@@ -82,66 +75,6 @@ const METRICAS_DE_EXEMPLO = [
   { rotulo: "Lidas", valor: 847, cor: "bg-amber-500" },
   { rotulo: "Respostas", valor: 231, cor: "bg-rose-500" },
 ];
-
-/** O dado estruturado da página: artigo, perguntas, trilha e serviço. */
-function dadoEstruturado() {
-  const endereco = `${DOMINIO}${METADADOS_DA_PAGINA.caminho}`;
-  const organizacao = {
-    "@type": "Organization",
-    name: "ChatClean",
-    url: DOMINIO,
-    /* O Logotipo Rasterizado, como no artigo da API Oficial. O endereço vai
-       escrito por inteiro: a verificação de imagens lê o literal. */
-    logo: {
-      "@type": "ImageObject",
-      url: "https://chatclean.com.br/logotipo-chatclean.png",
-      width: 600,
-      height: 120,
-    },
-  };
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: "Disparo em massa no WhatsApp pela API Oficial: guia completo",
-        description: METADADOS_DA_PAGINA.descricao,
-        inLanguage: "pt-BR",
-        author: { "@type": "Organization", name: "ChatClean", url: DOMINIO },
-        publisher: organizacao,
-        mainEntityOfPage: endereco,
-        datePublished: PUBLICADO_EM,
-        dateModified: REVISADO_EM,
-        about: ["Disparo em massa no WhatsApp", "API Oficial do WhatsApp Business", "Campanhas de WhatsApp"],
-      },
-      {
-        "@type": "Service",
-        name: "Disparo em massa no WhatsApp",
-        serviceType: "Campanhas de WhatsApp pela API Oficial",
-        description:
-          "Campanhas de WhatsApp pela API Oficial da Meta, com templates aprovados, agendamento, personalização, métricas de entrega e leitura, e respostas organizadas no CRM da ChatClean.",
-        provider: organizacao,
-        areaServed: { "@type": "Country", name: "Brasil" },
-        url: endereco,
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: PERGUNTAS.map((p) => ({
-          "@type": "Question",
-          name: p.q,
-          acceptedAnswer: { "@type": "Answer", text: p.a },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${DOMINIO}/` },
-          { "@type": "ListItem", position: 2, name: "Disparo em massa no WhatsApp", item: endereco },
-        ],
-      },
-    ],
-  };
-}
 
 /** Título de seção no padrão das páginas internas, com o destaque em verde. */
 function TituloDeSecao({ id, children, centro = false, className = "" }) {
@@ -233,9 +166,8 @@ function CampanhaDeExemplo() {
  *
  * Título, descrição e canônica são aplicados ao montar e devolvidos ao sair,
  * como na página de Integrações; o HTML servido já chega com eles, pela cópia
- * do shell que o build grava (`scripts/gerar-paginas-fixas.mjs`). O dado
- * estruturado (artigo, serviço, perguntas e trilha) entra no `<head>` ao
- * montar e sai ao desmontar.
+ * do shell que o build grava. O JSON-LD acompanha tanto o HTML inicial
+ * quanto a navegação interna pelo React Router.
  */
 export default function DisparoEmMassa() {
   useEffect(() => {
@@ -288,6 +220,7 @@ export default function DisparoEmMassa() {
     <div className="min-h-screen overflow-x-clip bg-creme text-zinc-900">
       <Navbar />
 
+      <main>
       {/* Topo: a promessa e a campanha chegando no celular */}
       <section
         aria-labelledby="disparo-titulo"
@@ -295,7 +228,7 @@ export default function DisparoEmMassa() {
       >
         <div className="pointer-events-none absolute inset-0 bg-grid-white opacity-30" />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-          <Reveal>
+          <div>
             <nav aria-label="Trilha de navegação" className="mb-6 text-sm text-white/70">
               <ol className="flex items-center gap-2">
                 <li>
@@ -316,23 +249,22 @@ export default function DisparoEmMassa() {
               id="disparo-titulo"
               className="text-4xl font-black leading-[1.05] tracking-tighter text-balance text-white md:text-5xl xl:text-6xl"
             >
-              Disparo em massa no WhatsApp <span className="brilho-latao">sem risco de banimento</span>
+              Disparo em massa no WhatsApp <span className="brilho-latao">pela API Oficial</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Imagem, vídeo, carrossel e botões no WhatsApp de milhares de clientes pela{" "}
-              <strong className="text-white">API Oficial</strong>, a partir de{" "}
-              <strong className="text-white">R$&nbsp;0,04 por mensagem</strong>. Templates aprovados pela Meta, campanha
-              agendada e as respostas direto no CRM da ChatClean.
+              Quanto custa enviar uma oferta para 1.000 clientes? Estime{" "}
+              <strong className="text-white">{custoTemplate("marketing", 1000)} em templates de marketing</strong> no Brasil.
+              Na ChatClean, você agenda o envio e acompanha as respostas no CRM.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-white">
               <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
-                Utilidade · R$&nbsp;0,04
+                Utilidade · {custoTemplate("utilidade")}
               </li>
               <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
-                Marketing · R$&nbsp;0,33
+                Marketing · {custoTemplate("marketing")}
               </li>
               <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
-                por mensagem entregue
+                por entrega cobrada
               </li>
             </ul>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -346,16 +278,16 @@ export default function DisparoEmMassa() {
                 <ArrowRight aria-hidden="true" className="h-5 w-5" />
               </a>
               <a
-                href="#como-funciona"
+                href="#quanto-custa"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-4 text-base font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Como funciona
+                Ver preços e simular
               </a>
             </div>
-          </Reveal>
-          <Reveal variant="right" delay={0.1}>
+          </div>
+          <div>
             <CampanhaDeExemplo />
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -441,12 +373,20 @@ export default function DisparoEmMassa() {
               Muito além do texto: <span className="text-brand-chrome">o que dá para disparar</span>
             </TituloDeSecao>
             <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-              Pela API Oficial, a sua campanha chega com cara de anúncio: foto, vídeo, vitrine de produtos e botão para
-              comprar, direto na conversa do cliente. Tudo isso a partir de R$&nbsp;0,04 por mensagem, e a ChatClean monta
-              cada formato sem você programar nada.
+              Para vender, mostre a coleção em um carrossel e inclua um botão de compra. Para confirmar uma entrega,
+              envie o código de rastreio junto com o pedido. A ChatClean permite montar os dois modelos sem programar.
             </p>
           </Reveal>
-          <VitrineDeFormatos formatos={FORMATOS} />
+          {import.meta.env.SSR ? (
+            <dl className="grid gap-6 md:grid-cols-2">
+              {FORMATOS.map((f) => (
+                <div key={f.previa}>
+                  <dt className="font-bold">{f.nome}</dt>
+                  <dd>{f.texto} {f.limite} {f.categorias}.</dd>
+                </div>
+              ))}
+            </dl>
+          ) : <VitrineDeFormatos formatos={FORMATOS} />}
         </div>
       </section>
 
@@ -606,15 +546,14 @@ export default function DisparoEmMassa() {
       </section>
 
       {/* Quanto custa: as duas categorias, a conta de mil contatos e o simulador */}
-      <section aria-labelledby="custo-titulo" className="bg-creme-profundo px-4 py-20 md:py-28">
+      <section id="quanto-custa" aria-labelledby="custo-titulo" className="scroll-mt-16 bg-creme-profundo px-4 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mb-12 max-w-3xl">
             <TituloDeSecao id="custo-titulo">
               Quanto custa o disparo em massa <span className="text-brand-chrome">no WhatsApp?</span>
             </TituloDeSecao>
             <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-              Menos do que um panfleto. A Meta cobra <strong>por mensagem de template entregue</strong>, em reais, e o
-              valor depende da categoria do template. Mensagem que não chega não é cobrada.
+              {CUSTO_UNITARIO} O conteúdo define a categoria. Uma oferta é marketing, mesmo quando inclui um aviso de entrega.
             </p>
           </Reveal>
 
@@ -625,18 +564,13 @@ export default function DisparoEmMassa() {
                 role="listitem"
                 className="relative flex flex-col rounded-3xl border border-creme-borda bg-white p-8 shadow-sm md:p-10"
               >
-                {c.chave === "utilidade" ? (
-                  <span className="absolute right-6 top-6 rounded-full bg-destaque-verde px-3 py-1 text-xs font-bold text-emerald-900">
-                    8 vezes mais barata
-                  </span>
-                ) : null}
                 <h3 className="font-secundaria text-sm font-semibold uppercase tracking-[0.16em] text-brand-action">
                   {c.categoria}
                 </h3>
                 <p className="mt-4 text-5xl font-black tracking-tight text-zinc-900 md:text-6xl">
-                  <AnimatedCounter to={c.valor} decimals={2} prefix="R$ " />
+                  {custoTemplate(c.chave)}
                 </p>
-                <p className="mt-1 text-zinc-500">por mensagem entregue</p>
+                <p className="mt-1 text-zinc-600">por entrega cobrada</p>
                 <p className="mt-6 text-lg font-semibold text-zinc-900">{c.chamada}</p>
                 <ul className="mt-4 space-y-2.5">
                   {c.exemplos.map((e) => (
@@ -652,8 +586,8 @@ export default function DisparoEmMassa() {
           </StaggerGroup>
 
           {/* A mesma campanha nas duas categorias, para mil contatos */}
-          <Reveal className="mt-6 rounded-3xl border border-creme-borda bg-white p-8 shadow-sm md:p-10">
-            <h3 className="text-xl font-bold text-zinc-900">Mil contatos, na ponta do lápis</h3>
+          <Reveal className="mt-6 rounded-3xl border border-creme-borda bg-white p-4 shadow-sm sm:p-8 md:p-10">
+            <h3 className="text-xl font-bold text-zinc-900">Quanto custa enviar 1.000 mensagens pelo WhatsApp?</h3>
             <dl className="mt-6 space-y-5">
               {CATEGORIAS_DE_TEMPLATE.map((c) => {
                 const total = c.valor * 1000;
@@ -669,7 +603,7 @@ export default function DisparoEmMassa() {
                     <div className="mt-2 h-3 overflow-hidden rounded-full bg-creme" aria-hidden="true">
                       <motion.div
                         className={`h-full rounded-full ${c.chave === "marketing" ? "bg-brand-chrome" : "bg-emerald-400"}`}
-                        initial={{ width: "0%" }}
+                        initial={{ width: import.meta.env.SSR ? `${(total / maior) * 100}%` : "0%" }}
                         whileInView={{ width: `${(total / maior) * 100}%` }}
                         viewport={{ once: true, amount: 0.6 }}
                         transition={{ duration: 1.1, ease: [0.45, 0, 0.2, 1] }}
@@ -679,34 +613,66 @@ export default function DisparoEmMassa() {
                 );
               })}
             </dl>
+            <table className="mt-8 w-full text-right text-xs tabular-nums min-[360px]:text-sm sm:text-base">
+              <caption className="mb-3 text-left text-lg font-semibold">Custo dos templates por volume no Brasil</caption>
+              <thead>
+                <tr className="border-b border-creme-borda text-zinc-600">
+                  <th scope="col" className="py-3 text-left">Entregas</th>
+                  <th scope="col">Marketing</th>
+                  <th scope="col">Utilidade</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[100, 500, 1000, 5000, 10000].map((quantidade) => (
+                  <tr key={quantidade} className="border-b border-creme-borda">
+                    <th scope="row" className="py-3 text-left font-medium">{quantidade.toLocaleString("pt-BR")}</th>
+                    <td>{custoTemplate("marketing", quantidade)}</td>
+                    <td>{custoTemplate("utilidade", quantidade)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             <p className="mt-6 rounded-2xl bg-destaque-verde/70 p-5 leading-relaxed text-emerald-950">
-              <strong>Na prática:</strong> com R$&nbsp;330, a sua oferta chega com foto e botão de compra no WhatsApp de mil
-              clientes. Se o ticket médio for R$&nbsp;110, três vendas já pagam a campanha inteira.
+              <strong>Quantas vendas cobrem os disparos?</strong> Se cada venda deixa R$&nbsp;30 depois dos custos
+              variáveis, você precisa de 11 vendas para cobrir os {custoTemplate("marketing", 1000)} dos templates
+              de uma campanha de marketing com 1.000 entregas.
             </p>
           </Reveal>
 
-          <Reveal className="mt-6 text-sm leading-relaxed text-zinc-500">
-            Depois que o cliente responde, as mensagens do atendimento têm 1.000 gratuitas por mês por número; passando
-            disso, cerca de R$&nbsp;0,035 cada. Os valores são da Meta, aproximados, e podem mudar; a proposta da ChatClean
-            traz o detalhamento da sua operação. Entenda também{" "}
-            <Link to="/api-oficial-whatsapp" className="font-semibold text-emerald-700 underline underline-offset-4">
-              como funciona a API Oficial do WhatsApp
-            </Link>
-            .
+          <Reveal className="mt-6 max-w-4xl space-y-3 text-sm leading-relaxed text-zinc-600">
+            <p>
+              Referências da ChatClean revisadas em <time dateTime={REVISADO_EM}>{REVISADO_EM.split("-").reverse().join("/")}</time>.
+              O preço varia conforme o mercado, a categoria e as regras da Meta. Mensagens de utilidade em resposta
+              ao cliente durante a janela de atendimento de 24 horas podem sair sem tarifa de template. Consulte a{" "}
+              <a href="https://business.whatsapp.com/products/platform-pricing?lang=pt_BR" className="font-semibold text-emerald-700 underline underline-offset-4">
+                tabela oficial da Meta
+              </a>.
+            </p>
+            <p>
+              Para fechar o orçamento, acrescente o plano da plataforma e a cobrança por envio prevista na proposta.
+              Na referência da ChatClean, a empresa tem 1.000 envios gratuitos por mês nessa cobrança e paga
+              R$&nbsp;0,035 por envio excedente. A franquia é separada do custo dos templates. Veja{" "}
+              <Link to="/api-oficial-whatsapp" className="font-semibold text-emerald-700 underline underline-offset-4">
+                como funciona a API Oficial do WhatsApp
+              </Link>.
+            </p>
           </Reveal>
 
           {/* Quanto pode render */}
-          <Reveal className="mb-10 mt-20 max-w-3xl">
+          <Reveal id="simulador" className="mb-10 mt-20 max-w-3xl scroll-mt-24">
             <TituloDeSecao id="retorno-titulo">
               E quanto isso <span className="text-brand-chrome">pode render?</span>
             </TituloDeSecao>
             <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-              Mexa nos números da sua empresa e veja quantas vezes uma campanha paga o que custa.
+              Compare o faturamento estimado com o custo dos templates. O lucro depende da sua margem e das outras despesas da campanha.
             </p>
           </Reveal>
           <Reveal>
             <section aria-labelledby="retorno-titulo">
-              <SimuladorDeRetorno precos={PRECO_POR_MENSAGEM} inicial={SIMULACAO_INICIAL} />
+              {import.meta.env.SSR ? (
+                <p>Uma campanha de marketing com 2.000 entregas custa cerca de {custoTemplate("marketing", 2000)} em templates.
+                  Com conversão de 2% e ticket médio de R$&nbsp;150, são 40 vendas e R$&nbsp;6.000 de faturamento estimado.</p>
+              ) : <SimuladorDeRetorno precos={PRECO_POR_MENSAGEM} inicial={SIMULACAO_INICIAL} />}
             </section>
           </Reveal>
         </div>
@@ -778,7 +744,7 @@ export default function DisparoEmMassa() {
       </section>
 
       {/* Dúvidas: divisórias em vez de caixas */}
-      <section aria-labelledby="duvidas-titulo" className="bg-creme px-4 py-20 md:py-28">
+      <section id="duvidas" aria-labelledby="duvidas-titulo" className="bg-creme px-4 py-20 md:py-28">
         <div className="mx-auto max-w-3xl">
           <Reveal className="mb-10 text-center">
             <TituloDeSecao id="duvidas-titulo" centro>
@@ -786,16 +752,17 @@ export default function DisparoEmMassa() {
             </TituloDeSecao>
           </Reveal>
           <Reveal>
-            <Accordion type="single" collapsible className="divide-y divide-creme-borda border-y border-creme-borda">
-              {PERGUNTAS.map((pergunta, indice) => (
-                <AccordionItem key={pergunta.q} value={`pergunta-${indice}`} className="border-0">
-                  <AccordionTrigger className="py-5 text-left text-lg font-semibold text-zinc-900 hover:no-underline">
-                    {pergunta.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-5 leading-relaxed text-zinc-600">{pergunta.a}</AccordionContent>
-                </AccordionItem>
+            <div className="divide-y divide-creme-borda border-y border-creme-borda">
+              {PERGUNTAS.map(({ q, a }) => (
+                <details key={q} name="duvidas" className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-zinc-900 [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 leading-relaxed text-zinc-600">{a}</p>
+                </details>
               ))}
-            </Accordion>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -833,6 +800,7 @@ export default function DisparoEmMassa() {
         </Reveal>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

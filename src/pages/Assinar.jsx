@@ -1,3 +1,4 @@
+import { CUSTO_UNITARIO } from "@/domain/disparos";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AlertCircle, ArrowLeft, Check, Loader2, Lock } from "lucide-react";
@@ -640,9 +641,7 @@ export default function Assinar() {
             </ul>
 
             <p className="mt-5 border-t border-zinc-100 pt-4 text-[12px] leading-relaxed text-zinc-500">
-              O WhatsApp cobra à parte por conversa iniciada pela empresa: cerca
-              de R$ 0,04 para suporte e R$ 0,35 para marketing. Conversa iniciada
-              pelo cliente não tem custo.
+              {CUSTO_UNITARIO} Consulte na proposta a cobrança por envio e a franquia da empresa.
             </p>
           </aside>
         </div>

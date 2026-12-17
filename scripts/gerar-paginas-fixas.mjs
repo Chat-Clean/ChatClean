@@ -23,9 +23,11 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { MARCA_FIM, MARCA_INICIO, regiaoDeMetadados } from "../api/_nucleo/metadados.js";
+import { MARCA_CORPO_FIM, MARCA_CORPO_INICIO } from "../api/_nucleo/artigo.js";
+import { escapar } from "../api/_nucleo/metadados.js";
 import { trocarRegiao } from "../api/_nucleo/shell.js";
 import {
   IMAGEM_PADRAO_DO_SITE,
@@ -33,6 +35,9 @@ import {
   raizDoSite,
 } from "../src/domain/blog/compartilhamento.js";
 import { PAGINAS_FIXAS, arquivoDaPaginaFixa } from "../src/domain/paginasFixas.js";
+import {
+  METADADOS_DA_PAGINA as DISPAROS, ID_DO_DADO_ESTRUTURADO, dadoEstruturado,
+} from "../src/pages/disparoEmMassaPublico.js";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -64,11 +69,55 @@ export function htmlDaPaginaFixa(shell, pagina, raizDoSiteResolvida) {
   });
   const trocado = trocarRegiao(shell, regiao, { inicio: MARCA_INICIO, fim: MARCA_FIM });
   if (!trocado.ok) throw new Error(`${pagina.caminho}: ${trocado.defeito}`);
-  return trocado.html;
+  const alternativa = pagina === DISPAROS ? "" : [
+    "<noscript>",
+    `  <h1>${escapar(pagina.titulo.split(" | ")[0])}</h1>`,
+    `  <p>${escapar(pagina.descricao)}</p>`,
+    '  <p><a href="/">ChatClean</a> · <a href="/disparo-em-massa-whatsapp">Disparos e preços no WhatsApp</a></p>',
+    '  <p>Contato: <a href="mailto:contato@chatclean.com.br">contato@chatclean.com.br</a></p>',
+    "</noscript>",
+  ].join("\n");
+  const corpo = trocarRegiao(trocado.html, alternativa, { inicio: MARCA_CORPO_INICIO, fim: MARCA_CORPO_FIM });
+  if (!corpo.ok) throw new Error(`${pagina.caminho}: marcadores do corpo ausentes ou repetidos.`);
+  return corpo.html;
+}
+
+/** Pré-renderiza o componente público com os mesmos ativos do build do navegador.
+ * A versão de servidor fica fora de dist e nunca vira uma rota da Vercel. */
+async function comConteudoDeDisparos(html, dominio) {
+  const { build } = await import("vite");
+  const pasta = path.join(raiz, "node_modules/.vite-temp/ssr-disparos");
+  const resultado = await build({
+    root: raiz,
+    logLevel: "error",
+    build: {
+      ssr: "src/pages/DisparoEmMassa.jsx",
+      outDir: pasta,
+      copyPublicDir: false,
+      emptyOutDir: false,
+    },
+  });
+  const entrada = resultado.output.find((arquivo) => arquivo.isEntry);
+  const { default: Pagina } = await import(pathToFileURL(path.join(pasta, entrada.fileName)).href);
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { StaticRouter } = await import("react-router-dom");
+  const corpo = renderToStaticMarkup(
+    createElement(StaticRouter, { location: DISPAROS.caminho }, createElement(Pagina)),
+  );
+  const dados = JSON.stringify(dadoEstruturado(dominio)).replaceAll("<", "\\u003c");
+  const script = `<script type="application/ld+json" id="${ID_DO_DADO_ESTRUTURADO}">${dados}</script>`;
+  const raizVazia = '<div id="root"></div>';
+  if (!html.includes(raizVazia) || !html.includes("</head>")) {
+    throw new Error("O shell mudou. Confira onde inserir o conteúdo da página de disparos.");
+  }
+  return html
+    .replace("</head>", () => `${script}\n  </head>`)
+    .replace(raizVazia, () => `<div id="root">${corpo}</div>`);
 }
 
 /** Gera as cópias. Devolve a lista de arquivos gravados; lança se o build não rodou. */
-export function gerar() {
+export async function gerar() {
   const origem = path.join(raiz, ORIGEM);
   if (!existsSync(origem)) {
     throw new Error(`${ORIGEM} não existe: rode \`vite build\` antes.`);
@@ -79,7 +128,8 @@ export function gerar() {
   for (const pagina of PAGINAS_FIXAS) {
     const destino = path.join(raiz, "dist", arquivoDaPaginaFixa(pagina));
     mkdirSync(path.dirname(destino), { recursive: true });
-    writeFileSync(destino, htmlDaPaginaFixa(shell, pagina, raizResolvida));
+    const html = htmlDaPaginaFixa(shell, pagina, raizResolvida);
+    writeFileSync(destino, pagina === DISPAROS ? await comConteudoDeDisparos(html, raizResolvida) : html);
     gravados.push(`${pagina.caminho} -> dist${arquivoDaPaginaFixa(pagina)}`);
   }
   return gravados;
@@ -87,7 +137,7 @@ export function gerar() {
 
 /* Só executa quando chamado direto: importar este módulo não escreve nada. */
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const gravados = gerar();
+  const gravados = await gerar();
   console.log(`Páginas fixas com metadados próprios: ${gravados.length}`);
   for (const g of gravados) console.log(`  ${g}`);
 }

@@ -19,7 +19,7 @@ const Carreiras = lazy(() => import("./pages/Carreiras.jsx"));
 const VagaPublica = lazy(() => import("./pages/VagaPublica.jsx"));
 const Sobre = lazy(() => import("./pages/Sobre.jsx"));
 const ApiOficialWhatsApp = lazy(() => import("./pages/ApiOficialWhatsApp.jsx"));
-const DisparoEmMassa = lazy(() => import("./pages/DisparoEmMassa.jsx"));
+const carregarDisparos = () => import("./pages/DisparoEmMassa.jsx");
 import AnimatedRoutes from "@/components/animated/AnimatedRoutes";
 const AdminBlog = lazy(() => import("./pages/AdminBlog.jsx"));
 const PreVisualizacaoDePost = lazy(() => import("@/admin/blog/PreVisualizacaoDePost"));
@@ -58,7 +58,10 @@ import { protegerImagens } from "@/lib/protecaoDeImagens";
 
 protegerImagens();
 
-createRoot(document.getElementById("root")).render(
+// Na entrada direta, mantenha o HTML útil até a página interativa estar pronta.
+// Nas demais rotas o pacote dos disparos continua sob demanda.
+const raiz = document.getElementById("root");
+const montar = (DisparoEmMassa) => createRoot(raiz).render(
   <StrictMode>
     <Router>
       {/* A rolagem entre rotas é do <AnimatedRoutes>: ele é quem sabe quando a
@@ -183,3 +186,9 @@ createRoot(document.getElementById("root")).render(
     </Router>
   </StrictMode>,
 );
+
+if (raiz.querySelector("#disparo-titulo")) {
+  carregarDisparos().then(({ default: Pagina }) => montar(Pagina));
+} else {
+  montar(lazy(carregarDisparos));
+}

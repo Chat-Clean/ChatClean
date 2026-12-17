@@ -1,3 +1,4 @@
+import { CUSTO_UNITARIO } from "./domain/disparos";
 import {
   Card,
   CardContent,
@@ -76,7 +77,8 @@ const faqs = [
   },
   {
     q: "Existe algum custo extra por mensagem enviada?",
-    a: "O WhatsApp cobra uma pequena taxa por conversa iniciada pela empresa. No Brasil, o valor é em torno de R$ 0,04 para mensagens de suporte e R$ 0,35 para mensagens de marketing. Para conversas em que o cliente fala primeiro, não há cobrança. Nossa equipe orienta você sobre esses valores na proposta.",
+    a: `${CUSTO_UNITARIO} Consulte na proposta a cobrança por envio e a franquia da empresa.`,
+    link: "/disparo-em-massa-whatsapp",
   },
   {
     q: "Posso ter vários atendentes no mesmo número de WhatsApp?",
@@ -315,7 +317,10 @@ function App() {
                         className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-white/50 transition-transform duration-200 group-open:rotate-180 group-open:text-white"
                       />
                     </summary>
-                    <div className="px-5 pb-4 text-white/70 leading-relaxed text-sm">{faq.a}</div>
+                    <div className="px-5 pb-4 text-white/70 leading-relaxed text-sm">
+                      {faq.a}
+                      {faq.link && <a className="mt-2 block font-semibold text-white underline" href={faq.link}>Simular o custo dos disparos</a>}
+                    </div>
                   </details>
                 ))}
               </div>

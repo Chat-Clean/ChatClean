@@ -122,7 +122,7 @@ export default function SimuladorDeRetorno({ precos, inicial }) {
           </div>
         </fieldset>
         <Deslizante
-          rotulo="Contatos na campanha"
+          rotulo="Entregas cobradas"
           valor={contatos}
           min={500}
           max={20000}
@@ -153,20 +153,20 @@ export default function SimuladorDeRetorno({ precos, inicial }) {
       {/* O resultado */}
       <div className="flex flex-col justify-between gap-8 bg-[#0f1d16] p-7 text-white md:p-10" aria-live="polite">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/60">Retorno estimado</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/60">Faturamento estimado</p>
           <p className="mt-2 flex items-center gap-3 text-5xl font-black tracking-tight md:text-6xl">
             <TrendingUp aria-hidden="true" className="h-10 w-10 text-emerald-400" />
             <span>
               <NumeroAnimado valor={retorno} formatar={(v) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 0 })}x`} />
             </span>
           </p>
-          <p className="mt-2 text-white/70">o valor investido nas mensagens</p>
+          <p className="mt-2 text-white/70">o valor dos templates</p>
         </div>
 
         <div className="space-y-5">
           <div>
             <div className="flex items-baseline justify-between text-sm">
-              <span className="text-white/70">Custo das mensagens</span>
+              <span className="text-white/70">Custo dos templates</span>
               <span className="text-lg font-bold">
                 <NumeroAnimado valor={investimento} formatar={(v) => reais(v)} />
               </span>
@@ -191,8 +191,8 @@ export default function SimuladorDeRetorno({ precos, inicial }) {
         </div>
 
         <p className="text-xs leading-relaxed text-white/50">
-          Simulação com os números que você escolheu. A conversão muda com o segmento, a oferta e a base, e o custo
-          considera só a tarifa da Meta por mensagem entregue.
+          O cálculo considera apenas os templates cobrados. O plano, as tarifas de envio e os custos de cada
+          venda ficam fora da simulação. {categoria === "utilidade" && "Templates de utilidade são para avisos sem promoção."}
         </p>
       </div>
     </div>

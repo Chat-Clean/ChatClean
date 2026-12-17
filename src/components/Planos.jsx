@@ -1,3 +1,4 @@
+import { CUSTO_UNITARIO } from "@/domain/disparos";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -290,10 +291,8 @@ export default function Planos() {
         </Reveal>
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-zinc-500">
-          Pagamento no Pix ou no boleto, todo mês, no dia que você escolher. O
-          WhatsApp cobra à parte por conversa iniciada pela empresa: cerca de R$
-          0,04 para suporte e R$ 0,35 para marketing. Quando o cliente fala
-          primeiro, não há cobrança.
+          Pagamento no Pix ou no boleto, todo mês, no dia que você escolher. {CUSTO_UNITARIO} Consulte
+          na proposta a cobrança por envio e a franquia da empresa.
         </p>
       </div>
     </section>

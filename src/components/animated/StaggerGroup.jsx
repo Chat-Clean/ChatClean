@@ -21,7 +21,7 @@ export function StaggerGroup({
 }) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
+  if (reduce || import.meta.env?.SSR) {
     return (
       <div className={className} {...rest}>
         {children}
@@ -47,7 +47,7 @@ export function StaggerItem({ children, className = "", as = "div", ...rest }) {
   const reduce = useReducedMotion();
   const Component = motion[as] || motion.div;
 
-  if (reduce) {
+  if (reduce || import.meta.env?.SSR) {
     const Tag = as;
     return (
       <Tag className={className} {...rest}>

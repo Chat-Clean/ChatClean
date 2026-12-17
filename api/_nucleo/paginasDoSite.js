@@ -11,16 +11,15 @@
  * estas palavras, que o mapa lista os Posts "além das URLs já listadas".
  *
  * Então esta é a lista que sobreviveu à remoção, com os mesmos endereços e a
- * mesma importância relativa. O que ela NÃO tem é `lastmod`: a data que o
- * arquivo trazia era de maio e estava congelada, e repetir uma data que ninguém
- * mantém é pior que não declarar — a Story 4.7 traz `lastmod` REAL, e é dela
- * esse trabalho.
+ * mesma importância relativa. Só publicamos lastmod quando a página tem uma
+ * data de revisão editorial explícita, nunca a data do build.
  *
  * A Story 4.1 moveu o mapa de arquivo para função sem perder nada, e sem o
  * fazer crescer. Ele cresceu depois: os Posts entraram na Story 4.7, e as Vagas
  * Abertas na Story 5.9, depois dos Posts (`mapaDoSite`, 4º parâmetro).
  */
 
+import { CUSTO_MIL, REVISADO_EM } from "../../src/domain/disparos.js";
 import { enderecoDaPaginaDaVaga } from "../../src/domain/carreiras/vaga.js";
 import { ehInstanteIso } from "../../src/domain/carreiras/jobPosting.js";
 
@@ -50,8 +49,8 @@ export const PAGINAS_DO_SITE = Object.freeze([
     caminho: "/disparo-em-massa-whatsapp",
     prioridade: "0.9",
     frequencia: "monthly",
-    descricao:
-      "Disparo em massa no WhatsApp pela API Oficial: o que e, vantagens, como funciona, quanto custa e boas praticas.",
+    revisadaEm: REVISADO_EM,
+    descricao: `Disparo em massa no WhatsApp pela API Oficial no Brasil. ${CUSTO_MIL} Simulador, formatos e exemplos de vendas. Plano e cobranças adicionais à parte.`,
   }),
   Object.freeze({
     caminho: "/integracoes",
@@ -77,6 +76,24 @@ export const PAGINAS_DO_SITE = Object.freeze([
     prioridade: "0.5",
     frequencia: "monthly",
     descricao: "Vagas abertas e como e trabalhar aqui.",
+  }),
+  Object.freeze({
+    caminho: "/noticias",
+    prioridade: "0.7",
+    frequencia: "weekly",
+    descricao: "Notícias em vídeo sobre atendimento, integrações e novidades da ChatClean.",
+  }),
+  Object.freeze({
+    caminho: "/politica-de-privacidade",
+    prioridade: "0.3",
+    frequencia: "yearly",
+    descricao: "Política de privacidade e tratamento de dados pessoais da ChatClean.",
+  }),
+  Object.freeze({
+    caminho: "/termos-de-servico",
+    prioridade: "0.3",
+    frequencia: "yearly",
+    descricao: "Termos de serviço e condições de uso da plataforma ChatClean.",
   }),
 ]);
 
@@ -109,6 +126,7 @@ export function mapaDoSite(raiz, paginas = PAGINAS_DO_SITE, posts = [], vagas = 
   const noDaPagina = (p) =>
     "  <url>\n" +
     `    <loc>${escaparXml(`${semBarra}${p.caminho}`)}</loc>\n` +
+    (p.revisadaEm ? `    <lastmod>${escaparXml(p.revisadaEm)}</lastmod>\n` : "") +
     `    <changefreq>${p.frequencia}</changefreq>\n` +
     `    <priority>${p.prioridade}</priority>\n` +
     "  </url>";

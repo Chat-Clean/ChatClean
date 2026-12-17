@@ -19,7 +19,15 @@ Allow: /
 #
 # Disallow: /app
 
-# Bots de IA - permitir indexacao para citacoes em AI Overviews / ChatGPT / Perplexity
+# Busca e assistentes de IA
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
 User-agent: GPTBot
 Allow: /
 

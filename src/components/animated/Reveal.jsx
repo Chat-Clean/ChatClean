@@ -27,7 +27,7 @@ export default function Reveal({
   const variants =
     variant === "right" ? fadeRight : variant === "scale" ? scaleIn : fadeUp;
 
-  if (reduce) {
+  if (reduce || import.meta.env?.SSR) {
     const Tag = as;
     return (
       <Tag className={className} {...rest}>

@@ -116,10 +116,10 @@
         },
         {
           "@type": "Question",
-          "name": "Quanto custa a API Oficial do WhatsApp?",
+          "name": "Existe algum custo extra por mensagem enviada?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A Meta cobra por conversa iniciada, com valores que variam por categoria (utilidade, marketing, autenticacao, servico) e pelo pais do destinatario. No Brasil, conversas de utilidade custam aproximadamente R$ 0,045 e de marketing cerca de R$ 0,35 por sessao. A ChatClean inclui essa orientacao na proposta personalizada e ajuda a otimizar o uso de templates para reduzir custos."
+            "text": "No Brasil, a ChatClean estima R$ 0,33 por template de marketing e R$ 0,04 por template de utilidade. A conta considera as mensagens entregues que geram cobrança. Consulte na proposta a cobrança por envio e a franquia da empresa."
           }
         },
         {
@@ -235,22 +235,16 @@
   </head>
   <body>
     <!-- CORPO-DO-ARTIGO:INICIO
-         A regiao do corpo servido (Story 4.4). Vazia aqui, e vazia em toda
-         rota que nao passa pela funcao de servidor: quem serve artigo e ela.
-
-         ELA VEM ANTES DO CONTEINER, e nao e enfeite de ordem. O corpo servido
-         existe para quem NAO executa JavaScript, e vive dentro de <noscript>:
-         com JavaScript ligado o navegador nem o coloca no layout. Duplicacao,
-         piscada e deslocamento nao sao evitados com cuidado — eles nao podem
-         acontecer. -->
-    <!-- CORPO-DO-ARTIGO:FIM -->
-    <div id="root"></div>
+         Cada página substitui a apresentação da home pelo seu próprio conteúdo. -->
     <noscript>
       <h1>ChatClean: CRM e ChatBot para WhatsApp com API Oficial</h1>
       <p>A ChatClean reúne WhatsApp, Instagram, Facebook e Telegram em um só lugar, com CRM, chatbot e atendimento em equipe para empresas de todo o Brasil.</p>
       <p>Contato: <a href="mailto:contato@chatclean.com.br">contato@chatclean.com.br</a></p>
       <p>VALE NEGOCIOS LTDA · CNPJ 57.487.327/0001-57 · Av. Prudente de Morais, 5121, Lagoa Nova, Natal-RN, CEP 59064-625</p>
+      <p><a href="/disparo-em-massa-whatsapp">Quanto custa um disparo em massa no WhatsApp?</a></p>
     </noscript>
+    <!-- CORPO-DO-ARTIGO:FIM -->
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
