@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -27,8 +28,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { LINK_DO_WHATSAPP } from "@/domain/whatsapp";
-import heroDisparo from "@/assets/hero-disparo.webp";
-import heroDisparo900 from "@/assets/hero-disparo-900.webp";
+import celularDisparo from "@/assets/celular-disparo.webp";
+import celularDisparo560 from "@/assets/celular-disparo-560.webp";
 import {
   BOAS_PRATICAS,
   COMPARATIVO,
@@ -62,6 +63,14 @@ const ICONES = {
   Workflow,
   Zap,
 };
+
+/** Os números da campanha de exemplo do topo. Ilustrativos, e a tela diz isso. */
+const METRICAS_DE_EXEMPLO = [
+  { rotulo: "Enviadas", valor: 1000, cor: "bg-sky-500" },
+  { rotulo: "Entregues", valor: 982, cor: "bg-emerald-500" },
+  { rotulo: "Lidas", valor: 847, cor: "bg-amber-500" },
+  { rotulo: "Respostas", valor: 231, cor: "bg-rose-500" },
+];
 
 /** O dado estruturado da página: artigo, perguntas, trilha e serviço. */
 function dadoEstruturado() {
@@ -138,11 +147,78 @@ function TituloDeSecao({ id, children, centro = false, className = "" }) {
 }
 
 /**
+ * O celular com a campanha chegando, e o painel com o resultado dela. O
+ * celular é um render 3D gerado para a página (fundo transparente, por cima
+ * da aurora), flutuando devagar; o painel continua em HTML, com os números.
+ * Quem pede menos movimento vê tudo parado.
+ */
+function CampanhaDeExemplo() {
+  const semMovimento = useReducedMotion();
+  const maximo = METRICAS_DE_EXEMPLO[0].valor;
+  const flutuar = (amplitude, duracao, atraso = 0) =>
+    semMovimento
+      ? {}
+      : {
+          animate: { y: [0, -amplitude, 0] },
+          transition: { duration: duracao, delay: atraso, repeat: Infinity, ease: "easeInOut" },
+        };
+  return (
+    <figure className="relative mx-auto w-full max-w-md lg:mx-0">
+      <figcaption className="sr-only">
+        Exemplo ilustrativo de uma campanha de WhatsApp: a mensagem que o cliente recebe e o painel de resultado.
+      </figcaption>
+
+      {/* O celular em 3D */}
+      <motion.div {...flutuar(14, 6)} className="relative ml-auto mr-4 w-[15rem] sm:mr-8 sm:w-[17rem] lg:w-[19rem]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-6 bottom-2 top-10 -z-10 rounded-full bg-emerald-400/25 blur-3xl"
+        />
+        <img
+          src={celularDisparo}
+          srcSet={`${celularDisparo560} 560w, ${celularDisparo} 782w`}
+          sizes="(min-width: 1024px) 19rem, (min-width: 640px) 17rem, 15rem"
+          alt="Celular mostrando a mensagem de uma campanha de WhatsApp de uma loja: oferta de 20% com imagem, botões de resposta e a resposta do cliente"
+          width="782"
+          height="1455"
+          fetchPriority="high"
+          decoding="async"
+          className="h-auto w-full drop-shadow-[0_40px_50px_rgba(0,0,0,0.45)]"
+        />
+      </motion.div>
+
+      {/* O painel da campanha, por cima do canto do celular */}
+      <motion.div
+        {...flutuar(8, 7, 0.8)}
+        className="absolute -bottom-6 left-0 w-[15.5rem] rounded-2xl border border-white/20 bg-white/95 p-4 text-zinc-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] backdrop-blur-md sm:-left-6 sm:w-[17rem]"
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Campanha de exemplo</p>
+        <p className="mt-0.5 text-sm font-bold">Oferta especial</p>
+        <ul className="mt-3 space-y-2.5">
+          {METRICAS_DE_EXEMPLO.map((m) => (
+            <li key={m.rotulo}>
+              <div className="flex items-baseline justify-between text-xs">
+                <span className="text-zinc-600">{m.rotulo}</span>
+                <span className="font-bold tabular-nums">{m.valor.toLocaleString("pt-BR")}</span>
+              </div>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-zinc-100">
+                <div className={`h-full rounded-full ${m.cor}`} style={{ width: `${(m.valor / maximo) * 100}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[10px] text-zinc-400">Números ilustrativos.</p>
+      </motion.div>
+    </figure>
+  );
+}
+
+/**
  * `/disparo-em-massa-whatsapp`: a página pilar de disparo em massa. Segue a
  * página da API Oficial (o que é, vantagens, como funciona, quanto custa e
- * dúvidas) com o visual das páginas internas novas: hero com foto da mesma
- * série de /integracoes, títulos em peso máximo, listas com divisórias e a
- * entrada animada da home.
+ * dúvidas) com o visual das páginas internas novas: hero escura com o
+ * celular em 3D, títulos em peso máximo, listas com divisórias e a entrada
+ * animada da home.
  *
  * Título, descrição e canônica são aplicados ao montar e devolvidos ao sair,
  * como na página de Integrações; o HTML servido já chega com eles, pela cópia
@@ -201,33 +277,14 @@ export default function DisparoEmMassa() {
     <div className="min-h-screen overflow-x-clip bg-creme text-zinc-900">
       <Navbar />
 
-      {/* Topo: a promessa sobre a foto do celular disparando para muitos
-          contatos, da mesma série da foto de /integracoes. A foto é o fundo
-          da seção inteira; o escurecimento da esquerda segura o texto, e no
-          celular, onde o texto passa por cima da cena, ele cobre tudo.
-          `fetchPriority` alto: é a primeira imagem que a pessoa vê. */}
+      {/* Topo: a promessa e a campanha chegando no celular */}
       <section
         aria-labelledby="disparo-titulo"
-        data-hero-escura
-        className="integracoes-fundo relative flex min-h-[36rem] items-center overflow-hidden px-4 pb-20 pt-32 md:pt-36 lg:min-h-[max(40rem,min(48vw,92vh))]"
+        className="relative overflow-hidden aurora-bg aurora-beams px-4 pb-28 pt-28 md:pt-36 lg:pb-32"
       >
-        <img
-          src={heroDisparo}
-          srcSet={`${heroDisparo900} 900w, ${heroDisparo} 1774w`}
-          sizes="100vw"
-          alt="Celular sobre a mesa disparando uma campanha de WhatsApp: balões de mensagem ligados a vários contatos ao mesmo tempo"
-          width="1774"
-          height="887"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(8_16_12/0.94)_0%,rgb(8_16_12/0.82)_40%,rgb(8_16_12/0.3)_58%,transparent_80%)] max-lg:bg-[rgb(8_16_12/0.74)]"
-        />
-        <div className="relative mx-auto flex w-full max-w-7xl min-[1600px]:max-w-[88rem] min-[2200px]:max-w-[110rem]">
-          <Reveal className="max-w-xl">
+        <div className="pointer-events-none absolute inset-0 bg-grid-white opacity-30" />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+          <Reveal>
             <nav aria-label="Trilha de navegação" className="mb-6 text-sm text-white/70">
               <ol className="flex items-center gap-2">
                 <li>
@@ -272,6 +329,9 @@ export default function DisparoEmMassa() {
                 Como funciona
               </a>
             </div>
+          </Reveal>
+          <Reveal variant="right" delay={0.1}>
+            <CampanhaDeExemplo />
           </Reveal>
         </div>
       </section>
