@@ -23,13 +23,134 @@ import { paginaFixa } from "@/domain/paginasFixas";
  * - o MM Lite é a API de mensagens de marketing da Meta, para números com
  *   onboarding pela Cloud API.
  * Os valores da Meta são aproximados e mudam: a página diz isso por escrito.
+ *
+ * Formatos e custos (revisão de 17/12/2026):
+ * - os preços por mensagem entregue são os que a ChatClean usa com os
+ *   clientes (vault, `Documentacao/canais/cloud-api-templates-valores.md`):
+ *   marketing R$ 0,33 e utilidade R$ 0,04; as mensagens de atendimento têm
+ *   1.000 gratuitas por mês por número e, depois, cerca de R$ 0,035 cada;
+ * - os formatos são os que a ChatClean cria (vault,
+ *   `Documentacao/canais/cloud-api-templates.md`: mídia, variável, botões de
+ *   link, telefone e resposta rápida, carrossel e localização), com os
+ *   limites da documentação da Meta (componentes de template e carrossel de
+ *   mídia: corpo de até 1.024 caracteres, até 10 botões, carrossel de 2 a 10
+ *   cartões, cada um com imagem ou vídeo e até 2 botões, só em marketing).
+ * Cupom e oferta com contagem regressiva existem na Meta, mas não estão na
+ * documentação do produto: a página não os promete.
  */
+
+/** Os preços por mensagem entregue, em reais, usados nos textos e no simulador. */
+export const PRECO_POR_MENSAGEM = Object.freeze({ marketing: 0.33, utilidade: 0.04 });
+
+/** As duas categorias que uma campanha usa, com o custo e o que cabe em cada uma. */
+export const CATEGORIAS_DE_TEMPLATE = Object.freeze([
+  Object.freeze({
+    chave: "marketing",
+    categoria: "Marketing",
+    valor: PRECO_POR_MENSAGEM.marketing,
+    chamada: "Para vender e trazer o cliente de volta.",
+    exemplos: Object.freeze(["Oferta e cupom", "Lançamento de produto", "Carrinho abandonado", "Convite para evento", "Reativação de quem sumiu"]),
+    formatos: "Aceita todos os formatos, inclusive o carrossel.",
+  }),
+  Object.freeze({
+    chave: "utilidade",
+    categoria: "Utilidade",
+    valor: PRECO_POR_MENSAGEM.utilidade,
+    chamada: "Para avisar sobre algo que o cliente já tem com você.",
+    exemplos: Object.freeze(["Confirmação de pedido e entrega", "Lembrete de consulta ou aula", "Vencimento de boleto", "Alerta de conta", "Confirmação de cadastro"]),
+    formatos: "Texto, imagem, vídeo, documento, localização e botões, sem tom de propaganda.",
+  }),
+]);
+
+/**
+ * Os formatos de mensagem que dá para disparar, na ordem da vitrine. `previa`
+ * escolhe a tela do celular de exemplo; `icone` é o nome no lucide-react.
+ */
+export const FORMATOS = Object.freeze([
+  Object.freeze({
+    previa: "texto",
+    icone: "Type",
+    nome: "Texto personalizado",
+    titulo: "Cada cliente recebe a mensagem com o próprio nome.",
+    texto: "Variáveis trocam o nome, o pedido, a data ou o valor de cada contato. Mil mensagens, e cada uma parece escrita só para quem lê.",
+    limite: "Corpo de até 1.024 caracteres, título e rodapé de até 60.",
+    categorias: "Marketing e utilidade",
+  }),
+  Object.freeze({
+    previa: "imagem",
+    icone: "Image",
+    nome: "Imagem",
+    titulo: "A foto do produto aparece antes de qualquer palavra.",
+    texto: "Banner da promoção, foto do produto ou o cartaz do evento no topo da mensagem. É o que faz o cliente parar de rolar a tela.",
+    limite: "Uma imagem no cabeçalho, com o texto e os botões embaixo.",
+    categorias: "Marketing e utilidade",
+  }),
+  Object.freeze({
+    previa: "video",
+    icone: "Clapperboard",
+    nome: "Vídeo",
+    titulo: "Mostre o produto funcionando, dentro do WhatsApp.",
+    texto: "Demonstração, depoimento de cliente ou o convite do lançamento. O vídeo toca na conversa, sem mandar o cliente para outro app.",
+    limite: "Um vídeo no cabeçalho, com legenda e botões.",
+    categorias: "Marketing e utilidade",
+  }),
+  Object.freeze({
+    previa: "documento",
+    icone: "FileText",
+    nome: "Documento",
+    titulo: "Catálogo, boleto ou contrato chegam prontos para abrir.",
+    texto: "O PDF vai junto com a mensagem: o catálogo da coleção, a segunda via, o ingresso ou o cardápio da semana.",
+    limite: "Um arquivo no cabeçalho, como PDF.",
+    categorias: "Marketing e utilidade",
+  }),
+  Object.freeze({
+    previa: "botoes",
+    icone: "MousePointerClick",
+    nome: "Botões",
+    titulo: "Um toque leva o cliente para a compra.",
+    texto: "Resposta rápida (Quero, Agora não), link para o site ou para o carrinho e botão de ligar. Quem lê sabe o que fazer, e você mede quem clicou.",
+    limite: "Até 10 botões: resposta rápida, até 2 links e 1 de ligar.",
+    categorias: "Marketing e utilidade",
+  }),
+  Object.freeze({
+    previa: "carrossel",
+    icone: "GalleryHorizontal",
+    nome: "Carrossel",
+    titulo: "Uma vitrine inteira numa mensagem só.",
+    texto: "De 2 a 10 cartões que o cliente arrasta para o lado, cada um com a sua imagem ou vídeo, um texto curto e os seus botões. Ótimo para coleção, cardápio e imóveis.",
+    limite: "De 2 a 10 cartões, cada um com imagem ou vídeo e até 2 botões.",
+    categorias: "Só marketing",
+  }),
+  Object.freeze({
+    previa: "localizacao",
+    icone: "MapPin",
+    nome: "Localização",
+    titulo: "O endereço chega como um ponto no mapa.",
+    texto: "A loja, a clínica ou o local do evento, para abrir no mapa e traçar a rota com um toque. Perfeito para lembrete de consulta e convite.",
+    limite: "Um ponto no mapa no cabeçalho da mensagem.",
+    categorias: "Marketing e utilidade",
+  }),
+]);
+
+/** O que a ChatClean faz por quem dispara. `icone` é o nome no lucide-react. */
+export const COMO_A_CHATCLEAN_AJUDA = Object.freeze([
+  Object.freeze({ icone: "LayoutTemplate", titulo: "Todos os formatos, sem programar", texto: "Monte o template com imagem, vídeo, documento, botões, carrossel ou localização dentro da ChatClean e acompanhe a aprovação da Meta ali mesmo." }),
+  Object.freeze({ icone: "BadgePercent", titulo: "Categoria certa, custo certo", texto: "A nossa equipe ajuda a escrever cada template para ele ser aprovado na categoria que ele é. Um aviso aprovado como utilidade custa R$ 0,04, e não R$ 0,33." }),
+  Object.freeze({ icone: "CalendarClock", titulo: "Campanha no público certo", texto: "Escolha a lista e as etiquetas, a data, a hora e o intervalo entre os envios. Pause, duplique e repita a campanha que deu certo." }),
+  Object.freeze({ icone: "MessagesSquare", titulo: "Resposta vira venda", texto: "Quem responde cai no CRM como atendimento, com a sua equipe ou com o agente de IA, o histórico do cliente e o lugar no funil." }),
+  Object.freeze({ icone: "BarChart3", titulo: "Retorno medido", texto: "Enviadas, entregues, lidas e respostas de cada campanha, com a lista por contato e o relatório para baixar." }),
+  Object.freeze({ icone: "ShieldCheck", titulo: "Número protegido", texto: "API Oficial, lista de bloqueio, palavra-chave de saída e implantação acompanhada, da verificação da empresa ao primeiro disparo." }),
+]);
+
+/** Os valores iniciais do simulador de retorno. */
+export const SIMULACAO_INICIAL = Object.freeze({ contatos: 2000, categoria: "marketing", conversao: 2, ticket: 150 });
 
 /** O resumo que abre a página: a resposta direta para quem busca. */
 export const RESUMO = Object.freeze([
   "Envio de uma mensagem para centenas ou milhares de contatos de uma vez, com agendamento e personalização.",
   "Pela API Oficial, cada disparo usa um template aprovado pela Meta, sem o risco de bloqueio dos métodos não oficiais.",
-  "A Meta cobra por mensagem entregue, com valor que depende da categoria (marketing, utilidade ou autenticação).",
+  "A Meta cobra por mensagem entregue: cerca de R$ 0,04 em utilidade e R$ 0,33 em marketing.",
+  "Dá para disparar texto personalizado, imagem, vídeo, documento, botões, carrossel e localização.",
   "As respostas caem na ChatClean como atendimento, com o histórico do cliente e o funil de vendas.",
 ]);
 
@@ -156,14 +277,6 @@ export const COMPARATIVO = Object.freeze([
   Object.freeze({ criterio: "Custo", oficial: "Por mensagem entregue, previsível", naoOficial: "Chips, aparelhos e números perdidos" }),
 ]);
 
-/** O que a Meta cobra no Brasil, por categoria (aproximado, em reais). */
-export const CUSTOS = Object.freeze([
-  Object.freeze({ categoria: "Marketing", quando: "Promoções, ofertas, lançamentos, convites e reativação", valor: "cerca de R$ 0,32 a R$ 0,35 por mensagem" }),
-  Object.freeze({ categoria: "Utilidade", quando: "Lembretes, confirmações, status de pedido e cobranças", valor: "cerca de R$ 0,04 por mensagem" }),
-  Object.freeze({ categoria: "Autenticação", quando: "Códigos de verificação e login", valor: "cerca de R$ 0,04 por mensagem" }),
-  Object.freeze({ categoria: "Serviço", quando: "Respostas dentro da janela de 24 horas depois que o cliente fala com você", valor: "Gratuito" }),
-]);
-
 /** Boas práticas: o que separa campanha que vende de campanha que gera denúncia. */
 export const BOAS_PRATICAS = Object.freeze([
   Object.freeze({ titulo: "Dispare para quem autorizou", texto: "Clientes e leads que deram o número para a sua empresa. Lista comprada gera denúncia e derruba a qualidade do número." }),
@@ -187,7 +300,7 @@ export const PERGUNTAS = Object.freeze([
   }),
   Object.freeze({
     q: "Quanto custa um disparo em massa pelo WhatsApp?",
-    a: "A Meta cobra por mensagem de template entregue, e o valor depende da categoria. No Brasil, uma mensagem de marketing custa cerca de R$ 0,32 a R$ 0,35, e uma de utilidade cerca de R$ 0,04. Uma campanha de marketing para mil contatos sai por volta de R$ 320 a R$ 350 em tarifas da Meta. As respostas dentro da janela de 24 horas são gratuitas. Os valores mudam, e a proposta da ChatClean traz o detalhamento do seu caso.",
+    a: "A Meta cobra por mensagem de template entregue, e o valor depende da categoria. No Brasil, uma mensagem de marketing custa cerca de R$ 0,33, e uma de utilidade, cerca de R$ 0,04. Uma campanha de marketing para mil contatos sai por volta de R$ 330 em tarifas da Meta; um lembrete de utilidade para os mesmos mil, cerca de R$ 40. As mensagens do atendimento têm 1.000 gratuitas por mês por número e, depois, custam cerca de R$ 0,035 cada. Os valores são da Meta e mudam, e a proposta da ChatClean traz o detalhamento do seu caso.",
   }),
   Object.freeze({
     q: "O que é um template e por que ele precisa de aprovação?",
@@ -196,6 +309,14 @@ export const PERGUNTAS = Object.freeze([
   Object.freeze({
     q: "Qual a diferença entre template de marketing e de utilidade?",
     a: "Marketing é tudo que promove: oferta, lançamento, convite, reativação. Utilidade é o que informa sobre algo que o cliente já tem com você: lembrete de consulta, confirmação de pedido, vencimento. Utilidade custa bem menos, mas a Meta reclassifica como marketing o template que tiver tom promocional.",
+  }),
+  Object.freeze({
+    q: "Posso mandar imagem, vídeo e carrossel no disparo?",
+    a: "Sim. Pela API Oficial, o template da campanha pode levar imagem, vídeo ou documento no topo, texto com o nome do cliente, botões de resposta, de link e de ligar, localização e até um carrossel de 2 a 10 cartões. Na ChatClean, você monta todos esses formatos na própria plataforma.",
+  }),
+  Object.freeze({
+    q: "O que é o template carrossel do WhatsApp?",
+    a: "É uma mensagem com 2 a 10 cartões que o cliente arrasta para o lado, como uma vitrine. Cada cartão tem a sua imagem ou vídeo, um texto curto e até 2 botões, como Ver produto ou Quero esse. A Meta aceita o carrossel só na categoria marketing.",
   }),
   Object.freeze({
     q: "O cliente precisa ter o meu número salvo para receber?",
@@ -225,4 +346,4 @@ export const METADADOS_DA_PAGINA = paginaFixa("/disparo-em-massa-whatsapp");
 
 /** Data de publicação e da última revisão do conteúdo, para o dado estruturado. */
 export const PUBLICADO_EM = "2026-12-15";
-export const REVISADO_EM = "2026-12-15";
+export const REVISADO_EM = "2026-12-17";

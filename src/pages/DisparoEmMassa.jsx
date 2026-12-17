@@ -16,6 +16,8 @@ import {
   Workflow,
   X,
   Zap,
+  BadgePercent,
+  LayoutTemplate,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -27,30 +29,39 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import AnimatedCounter from "@/components/animated/AnimatedCounter";
 import { LINK_DO_WHATSAPP } from "@/domain/whatsapp";
 import celularDisparo from "@/assets/celular-disparo.webp";
 import celularDisparo560 from "@/assets/celular-disparo-560.webp";
 import {
   BOAS_PRATICAS,
+  CATEGORIAS_DE_TEMPLATE,
+  COMO_A_CHATCLEAN_AJUDA,
   COMPARATIVO,
-  CUSTOS,
   FORMAS_DE_DISPARAR,
+  FORMATOS,
   METADADOS_DA_PAGINA,
   PASSOS,
   PERGUNTAS,
+  PRECO_POR_MENSAGEM,
   PUBLICADO_EM,
   RESUMO,
   REVISADO_EM,
   SEGMENTOS,
+  SIMULACAO_INICIAL,
   USOS,
   VANTAGENS,
 } from "./disparoEmMassaPublico";
+import VitrineDeFormatos from "./VitrineDeFormatos";
+import SimuladorDeRetorno from "./SimuladorDeRetorno";
 
 const DOMINIO = "https://chatclean.com.br";
 const ID_DO_DADO_ESTRUTURADO = "ld-disparo-em-massa";
 
 /** Os ícones dos dados, pelo nome que o arquivo de conteúdo usa. */
 const ICONES = {
+  BadgePercent,
+  LayoutTemplate,
   Ban,
   BarChart3,
   CalendarClock,
@@ -308,10 +319,22 @@ export default function DisparoEmMassa() {
               Disparo em massa no WhatsApp <span className="brilho-latao">sem risco de banimento</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Envie campanhas para milhares de clientes pela <strong className="text-white">API Oficial do WhatsApp</strong>,
-              com templates aprovados pela Meta, agendamento, personalização e métricas de entrega e leitura. As
-              respostas chegam organizadas no CRM da ChatClean.
+              Imagem, vídeo, carrossel e botões no WhatsApp de milhares de clientes pela{" "}
+              <strong className="text-white">API Oficial</strong>, a partir de{" "}
+              <strong className="text-white">R$&nbsp;0,04 por mensagem</strong>. Templates aprovados pela Meta, campanha
+              agendada e as respostas direto no CRM da ChatClean.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-white">
+              <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
+                Utilidade · R$&nbsp;0,04
+              </li>
+              <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
+                Marketing · R$&nbsp;0,33
+              </li>
+              <li className="rounded-full border border-white/25 bg-white/10 px-3 py-1 backdrop-blur-md">
+                por mensagem entregue
+              </li>
+            </ul>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <a
                 href={LINK_DO_WHATSAPP}
@@ -407,8 +430,28 @@ export default function DisparoEmMassa() {
         </div>
       </section>
 
+      {/* O que dá para disparar: a vitrine dos formatos, com o celular de exemplo */}
+      <section aria-labelledby="formatos-titulo" className="bg-creme px-4 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mb-12 max-w-3xl md:mb-16">
+            <p className="font-secundaria text-xs font-semibold uppercase tracking-[0.16em] text-brand-action">
+              Formatos de mensagem
+            </p>
+            <TituloDeSecao id="formatos-titulo" className="mt-3">
+              Muito além do texto: <span className="text-brand-chrome">o que dá para disparar</span>
+            </TituloDeSecao>
+            <p className="mt-5 text-lg leading-relaxed text-zinc-600">
+              Pela API Oficial, a sua campanha chega com cara de anúncio: foto, vídeo, vitrine de produtos e botão para
+              comprar, direto na conversa do cliente. Tudo isso a partir de R$&nbsp;0,04 por mensagem, e a ChatClean monta
+              cada formato sem você programar nada.
+            </p>
+          </Reveal>
+          <VitrineDeFormatos formatos={FORMATOS} />
+        </div>
+      </section>
+
       {/* As três formas de disparar */}
-      <section aria-labelledby="formas-titulo" className="bg-creme px-4 py-20 md:py-28">
+      <section aria-labelledby="formas-titulo" className="bg-creme-profundo px-4 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mb-12 max-w-3xl md:mb-16">
             <TituloDeSecao id="formas-titulo">
@@ -452,7 +495,7 @@ export default function DisparoEmMassa() {
       </section>
 
       {/* Para que usar */}
-      <section aria-labelledby="usos-titulo" className="bg-creme-profundo px-4 py-20 md:py-28">
+      <section aria-labelledby="usos-titulo" className="bg-creme px-4 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
             <Reveal>
@@ -483,7 +526,7 @@ export default function DisparoEmMassa() {
       </section>
 
       {/* Como funciona: uma sequência de verdade, numerada e ligada por um traço */}
-      <section id="como-funciona" aria-labelledby="passos-titulo" className="scroll-mt-20 bg-creme px-4 py-20 md:py-28">
+      <section id="como-funciona" aria-labelledby="passos-titulo" className="scroll-mt-20 bg-creme-profundo px-4 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mb-12 max-w-3xl md:mb-16">
             <TituloDeSecao id="passos-titulo">
@@ -515,7 +558,7 @@ export default function DisparoEmMassa() {
       </section>
 
       {/* API Oficial contra não oficial */}
-      <section aria-labelledby="comparativo-titulo" className="bg-creme-profundo px-4 py-20 md:py-28">
+      <section aria-labelledby="comparativo-titulo" className="bg-creme px-4 py-20 md:py-28">
         <div className="mx-auto max-w-5xl">
           <Reveal className="mb-12 text-center">
             <TituloDeSecao id="comparativo-titulo" centro>
@@ -562,54 +605,148 @@ export default function DisparoEmMassa() {
         </div>
       </section>
 
-      {/* Quanto custa */}
-      <section aria-labelledby="custo-titulo" className="bg-creme px-4 py-20 md:py-28">
-        <div className="mx-auto max-w-5xl">
-          <Reveal className="mb-10 max-w-3xl">
+      {/* Quanto custa: as duas categorias, a conta de mil contatos e o simulador */}
+      <section aria-labelledby="custo-titulo" className="bg-creme-profundo px-4 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mb-12 max-w-3xl">
             <TituloDeSecao id="custo-titulo">
               Quanto custa o disparo em massa <span className="text-brand-chrome">no WhatsApp?</span>
             </TituloDeSecao>
             <p className="mt-5 text-lg leading-relaxed text-zinc-600">
-              A Meta cobra <strong>por mensagem de template entregue</strong>, e o valor depende da categoria. No Brasil, a
-              cobrança é em reais. Os valores aproximados de hoje:
+              Menos do que um panfleto. A Meta cobra <strong>por mensagem de template entregue</strong>, em reais, e o
+              valor depende da categoria do template. Mensagem que não chega não é cobrada.
+            </p>
+          </Reveal>
+
+          <StaggerGroup role="list" className="grid gap-6 md:grid-cols-2">
+            {CATEGORIAS_DE_TEMPLATE.map((c) => (
+              <StaggerItem
+                key={c.chave}
+                role="listitem"
+                className="relative flex flex-col rounded-3xl border border-creme-borda bg-white p-8 shadow-sm md:p-10"
+              >
+                {c.chave === "utilidade" ? (
+                  <span className="absolute right-6 top-6 rounded-full bg-destaque-verde px-3 py-1 text-xs font-bold text-emerald-900">
+                    8 vezes mais barata
+                  </span>
+                ) : null}
+                <h3 className="font-secundaria text-sm font-semibold uppercase tracking-[0.16em] text-brand-action">
+                  {c.categoria}
+                </h3>
+                <p className="mt-4 text-5xl font-black tracking-tight text-zinc-900 md:text-6xl">
+                  <AnimatedCounter to={c.valor} decimals={2} prefix="R$ " />
+                </p>
+                <p className="mt-1 text-zinc-500">por mensagem entregue</p>
+                <p className="mt-6 text-lg font-semibold text-zinc-900">{c.chamada}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {c.exemplos.map((e) => (
+                    <li key={e} className="flex gap-3 text-zinc-700">
+                      <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 border-t border-creme-borda pt-4 text-sm text-zinc-500">{c.formatos}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          {/* A mesma campanha nas duas categorias, para mil contatos */}
+          <Reveal className="mt-6 rounded-3xl border border-creme-borda bg-white p-8 shadow-sm md:p-10">
+            <h3 className="text-xl font-bold text-zinc-900">Mil contatos, na ponta do lápis</h3>
+            <dl className="mt-6 space-y-5">
+              {CATEGORIAS_DE_TEMPLATE.map((c) => {
+                const total = c.valor * 1000;
+                const maior = PRECO_POR_MENSAGEM.marketing * 1000;
+                return (
+                  <div key={c.chave}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="text-zinc-600">{c.chave === "marketing" ? "Uma oferta com imagem e botão" : "Um lembrete ou aviso"}</dt>
+                      <dd className="text-lg font-bold tabular-nums text-zinc-900">
+                        {total.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}
+                      </dd>
+                    </div>
+                    <div className="mt-2 h-3 overflow-hidden rounded-full bg-creme" aria-hidden="true">
+                      <motion.div
+                        className={`h-full rounded-full ${c.chave === "marketing" ? "bg-brand-chrome" : "bg-emerald-400"}`}
+                        initial={{ width: "0%" }}
+                        whileInView={{ width: `${(total / maior) * 100}%` }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 1.1, ease: [0.45, 0, 0.2, 1] }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
+            <p className="mt-6 rounded-2xl bg-destaque-verde/70 p-5 leading-relaxed text-emerald-950">
+              <strong>Na prática:</strong> com R$&nbsp;330, a sua oferta chega com foto e botão de compra no WhatsApp de mil
+              clientes. Se o ticket médio for R$&nbsp;110, três vendas já pagam a campanha inteira.
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-6 text-sm leading-relaxed text-zinc-500">
+            Depois que o cliente responde, as mensagens do atendimento têm 1.000 gratuitas por mês por número; passando
+            disso, cerca de R$&nbsp;0,035 cada. Os valores são da Meta, aproximados, e podem mudar; a proposta da ChatClean
+            traz o detalhamento da sua operação. Entenda também{" "}
+            <Link to="/api-oficial-whatsapp" className="font-semibold text-emerald-700 underline underline-offset-4">
+              como funciona a API Oficial do WhatsApp
+            </Link>
+            .
+          </Reveal>
+
+          {/* Quanto pode render */}
+          <Reveal className="mb-10 mt-20 max-w-3xl">
+            <TituloDeSecao id="retorno-titulo">
+              E quanto isso <span className="text-brand-chrome">pode render?</span>
+            </TituloDeSecao>
+            <p className="mt-4 text-lg leading-relaxed text-zinc-600">
+              Mexa nos números da sua empresa e veja quantas vezes uma campanha paga o que custa.
             </p>
           </Reveal>
           <Reveal>
-            <div className="overflow-x-auto rounded-3xl border border-creme-borda bg-white shadow-sm">
-              <table className="w-full min-w-[36rem] text-left">
-                <caption className="sr-only">Tarifas aproximadas da Meta por mensagem no Brasil</caption>
-                <thead className="text-sm text-zinc-600">
-                  <tr>
-                    <th scope="col" className="px-6 py-5 font-semibold">Categoria</th>
-                    <th scope="col" className="px-6 py-5 font-semibold">Quando se usa</th>
-                    <th scope="col" className="px-6 py-5 font-semibold">Custo médio no Brasil</th>
-                  </tr>
-                </thead>
-                <tbody className="text-zinc-700">
-                  {CUSTOS.map((c) => (
-                    <tr key={c.categoria} className="border-t border-creme-borda">
-                      <th scope="row" className="px-6 py-4 font-semibold text-zinc-900">{c.categoria}</th>
-                      <td className="px-6 py-4">{c.quando}</td>
-                      <td className="px-6 py-4 font-semibold tabular-nums text-zinc-900">{c.valor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <section aria-labelledby="retorno-titulo">
+              <SimuladorDeRetorno precos={PRECO_POR_MENSAGEM} inicial={SIMULACAO_INICIAL} />
+            </section>
           </Reveal>
-          <Reveal className="mt-6 grid gap-6 md:grid-cols-2">
-            <p className="rounded-2xl bg-destaque-verde/70 p-6 leading-relaxed text-emerald-950">
-              <strong>Na prática:</strong> uma campanha de marketing para mil contatos custa por volta de R$ 320 a R$ 350
-              em tarifas da Meta. Um lembrete de utilidade para os mesmos mil contatos, cerca de R$ 40.
+        </div>
+      </section>
+
+      {/* Como a ChatClean ajuda */}
+      <section aria-labelledby="ajuda-titulo" className="bg-creme px-4 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+            <TituloDeSecao id="ajuda-titulo" centro>
+              Como a ChatClean faz a sua campanha <span className="text-brand-chrome">render</span>
+            </TituloDeSecao>
+            <p className="mt-5 text-lg leading-relaxed text-zinc-600">
+              Disparar é a parte fácil. A ChatClean cuida do antes, com o template certo, e do depois, com quem responde.
             </p>
-            <p className="text-sm leading-relaxed text-zinc-500">
-              Valores aproximados, definidos e alterados pela Meta, e que caem para volumes maiores em utilidade e
-              autenticação. A proposta da ChatClean traz o detalhamento exato para a sua operação. Entenda também{" "}
-              <Link to="/api-oficial-whatsapp" className="font-semibold text-emerald-700 underline underline-offset-4">
-                como funciona a API Oficial do WhatsApp
-              </Link>
-              .
-            </p>
+          </Reveal>
+          <StaggerGroup role="list" className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {COMO_A_CHATCLEAN_AJUDA.map((item) => {
+              const Icone = ICONES[item.icone];
+              return (
+                <StaggerItem key={item.titulo} role="listitem" className="border-t border-creme-borda pt-6">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-chrome text-white">
+                    <Icone aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-zinc-900">{item.titulo}</h3>
+                  <p className="mt-2 leading-relaxed text-zinc-600">{item.texto}</p>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+          <Reveal className="mt-14 flex justify-center">
+            <a
+              href={LINK_DO_WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-chrome px-8 py-4 text-base font-bold text-white shadow-lg transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+            >
+              Quero montar a minha primeira campanha
+              <ArrowRight aria-hidden="true" className="h-5 w-5" />
+            </a>
           </Reveal>
         </div>
       </section>
